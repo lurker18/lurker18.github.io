@@ -25,6 +25,9 @@ title:                 Gun Il Kim
 # Shown in the sidebar instead of the title
 short_title:           Dr. Gun Il Kim
 
+# Where the name in the sidebar links to (default: the home page)
+sidebar_title_url:     /about/
+
 # A short description (~150 chars) of the page used for the meta description tag.
 # Can use markdown, but no more than one paragraph (enforced by `>`)
 description:           >
