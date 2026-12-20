@@ -342,3 +342,9 @@ article.page:has(.am) > header {
 .am .am-now { align-items: flex-start; }
 .am .am-now > .am-icon { margin-top: .15rem; }
 .am .am-now > .am-link { align-self: center; }
+.am .am-thesis-line a, .am .am-thesis-line a:hover, .am .am-thesis-line a:focus {
+  color: var(--am-teal);
+  border-bottom: 1px solid var(--accent-color-faded, rgba(79, 177, 186, .5));
+}
+.am .am-thesis-line a:hover, .am .am-thesis-line a:focus { border-bottom-color: var(--am-teal); }
+.am .am-now__role .am-tag { margin-left: .35rem; }
