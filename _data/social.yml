@@ -209,3 +209,6 @@ download:
 scholar:
   name: Google Scholar
   icon: icon-library
+huggingface:
+  name: Hugging Face
+  icon: icon-huggingface
