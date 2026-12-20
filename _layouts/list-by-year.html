@@ -1,0 +1,49 @@
+---
+# Lists posts under one heading per year, from `start_year` up to the current year
+# (newest first). Unlike the theme's `list` layout, every year in the range gets a
+# heading, even when it has no posts yet, and posts older than `start_year` are left out.
+#
+# Front matter options on the page that uses this layout:
+#   start_year: 2021      # first year to show (default: 2021)
+#   end_year:   2026      # last year to show (default: the year the site was built)
+#   category:   example   # only list posts from this category (default: all posts)
+#   tag:        nlp       # only list posts with this tag (default: all posts)
+#   empty_text: ...       # text shown under a year without posts
+layout: page
+---
+
+{{ content }}
+
+{% assign posts = site.categories[page.category] | default:site.tags[page.tag] | default:site.posts %}
+
+{% assign date_formats = site.data.strings.date_formats             %}
+{% assign list_entry   = date_formats.list_entry | default:"%d %b" %}
+
+{% assign this_year  = site.time | date:"%Y" | plus:0                 %}
+{% assign start_year = page.start_year | default:2021 | plus:0        %}
+{% assign end_year   = page.end_year | default:this_year | plus:0     %}
+{% assign empty_text = page.empty_text | default:"No posts yet."      %}
+
+<p class="faded fine">
+  {% for year in (start_year..end_year) reversed %}
+    <a href="#y-{{ year }}">{{ year }}</a>{% unless forloop.last %} &middot; {% endunless %}
+  {% endfor %}
+</p>
+
+{% for year in (start_year..end_year) reversed %}
+  <h2 id="y-{{ year }}" class="hr-bottom">{{ year }}</h2>
+  {% capture items %}
+    {% for post in posts %}
+      {% assign post_year = post.date | date:"%Y" | plus:0 %}
+      {% if post_year == year %}
+        {% include components/post-list-item.html post=post format=list_entry %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% assign items = items | strip %}
+  {% if items != "" %}
+    <ul class="related-posts">{{ items }}</ul>
+  {% else %}
+    <p class="faded fine">{{ empty_text }}</p>
+  {% endif %}
+{% endfor %}

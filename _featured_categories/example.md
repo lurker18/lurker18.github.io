@@ -1,20 +1,21 @@
 ---
-# Featured tags need to have either the `list` or `grid` layout (PRO only).
-layout: list
+# Posts grouped under one heading per year, newest first (see `_layouts/list-by-year.html`).
+layout: list-by-year
 
-# The title of the tag's page.
+# The title of the page.
 title: Blogs
 
-# The name of the tag, used in a post's front matter (e.g. tags: [<slug>]).
+# The name of the category.
 slug: Blogs
 
-# (Optional) Write a short (~150 characters) description of this featured tag.
+# A short (~150 characters) description of this page.
 description: >
-  This is a featured category, which have their own page.
-  Check out `_featured_tags/example.md` to learn how to create your own.
+  Paper introductions and research notes on NLP and large language models,
+  organized by year from 2021 to the present.
 
-# (Optional) You can disable grouping posts by date.
-# no_groups: true
+# First year shown on the page. The last year is always the current year,
+# so a new heading appears automatically when the site is rebuilt in a new year.
+start_year: 2021
 
 # Exclude this example category from the sitemap.
 # DON'T USE THIS SETTING IN YOUR CATEGORIES!
