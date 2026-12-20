@@ -4,6 +4,8 @@ title: "PROGRAM: Program-Guided Retrieval for RAG (Findings of ACL 2026)"
 description: >
   An introduction to PROGRAM, our Findings of ACL 2026 paper that treats retrieval as the
   execution of reasoning programs, then prunes them with a statistical test.
+venue: "Findings of ACL 2026"
+paper_year: 2026
 ---
 
 This post introduces our paper, **PROGRAM: Programmatic Retrieval Optimization with Generative Reasoning and Augmented Multi-queries**, published in *Findings of ACL 2026*.
