@@ -11,11 +11,11 @@ slug: Blogs
 # A short (~150 characters) description of this page.
 description: >
   Paper introductions and research notes on NLP and large language models,
-  organized by year from 2021 to the present.
+  organized by year from 2022 to the present.
 
 # First year shown on the page. The last year is always the current year,
 # so a new heading appears automatically when the site is rebuilt in a new year.
-start_year: 2021
+start_year: 2022
 
 # Exclude this example category from the sitemap.
 # DON'T USE THIS SETTING IN YOUR CATEGORIES!
