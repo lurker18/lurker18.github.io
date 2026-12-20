@@ -7,7 +7,8 @@
 # latest `paper_year`.
 #
 # Optional post front matter used by the cards:
-#   venue:      "Findings of ACL 2026"    # shown as a label; "(under revision)" marks it as under review
+#   venue:      "Findings of ACL 2026"    # shown as a label; "(under revision)" marks it as under review,
+#                                         # and a venue containing "preprint" marks it as a preprint
 #   paper_year: 2027                      # year heading to file the post under
 #   paper_date: 2026-07-02                # publication date shown on the card (default: the post's date)
 #   topic:      nlp                       # one of the ids in the page's `topics`
@@ -54,7 +55,7 @@ layout: page
     {% if py == year %}
       {% assign n = n | plus:1 %}
       {% assign v = post.venue | downcase %}
-      {% if v contains "under rev" %}{% assign n_review = n_review | plus:1 %}{% elsif py > this_year %}{% assign n_soon = n_soon | plus:1 %}{% endif %}
+      {% if v contains "under rev" or v contains "preprint" %}{% assign n_review = n_review | plus:1 %}{% elsif py > this_year %}{% assign n_soon = n_soon | plus:1 %}{% endif %}
     {% endif %}
   {% endfor %}
   {% assign total = total | plus:n %}
@@ -71,7 +72,7 @@ layout: page
       <div class="pb-stat pb-stat--main"><b>{{ total }}</b><span>{{ many }}</span></div>
       <div class="pb-stat"><b>{{ n_out }}</b><span>published</span></div>
       <div class="pb-stat"><b>{{ n_soon }}</b><span>to appear</span></div>
-      <div class="pb-stat"><b>{{ n_review }}</b><span>under review</span></div>
+      <div class="pb-stat"><b>{{ n_review }}</b><span>preprint or in review</span></div>
     </div>
     <div class="pb-chartwrap">
       <p class="pb-eyebrow">{{ many | capitalize }} per year</p>
@@ -118,7 +119,7 @@ layout: page
           {% assign n = n | plus:1 %}
           {% assign v = post.venue | downcase %}
           {% assign status = "out" %}
-          {% if v contains "under rev" %}{% assign status = "review" %}{% elsif py > this_year %}{% assign status = "soon" %}{% endif %}
+          {% if v contains "under rev" %}{% assign status = "review" %}{% elsif v contains "preprint" %}{% assign status = "preprint" %}{% elsif py > this_year %}{% assign status = "soon" %}{% endif %}
           {% assign title = post.title %}
           {% assign venue = nil %}
           {% if post.venue %}
@@ -134,7 +135,7 @@ layout: page
             <div class="pb-card__body">
               <p class="pb-card__meta">
                 {% if venue %}<span class="pb-venue">{{ venue }}</span>{% endif %}
-                {% if status == "review" %}<span class="pb-pill pb-pill--review">Under review</span>{% elsif status == "soon" %}<span class="pb-pill pb-pill--soon">To appear</span>{% endif %}
+                {% if status == "review" %}<span class="pb-pill pb-pill--review">Under review</span>{% elsif status == "preprint" %}<span class="pb-pill pb-pill--review">Preprint</span>{% elsif status == "soon" %}<span class="pb-pill pb-pill--soon">To appear</span>{% endif %}
               </p>
               <h3 class="pb-card__title"><a href="{{ post.url | relative_url }}">{{ title }}</a></h3>
               {% if post.description %}<p class="pb-card__desc">{{ post.description | strip }}</p>{% endif %}
