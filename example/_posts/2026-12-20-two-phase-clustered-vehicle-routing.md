@@ -45,6 +45,11 @@ Two features set this case apart from the classic problem. The territories are t
 
 ## How it works
 
+[![Diagram of the analysis pipeline: customer records are clustered with five methods and scored, then a distance matrix feeds a routing step whose routes are drawn on a map](/assets/img/blog/cluvrp/fig1-analysis-pipeline.jpg){:width="2285" height="888" loading="lazy"}](/assets/img/blog/cluvrp/fig1-analysis-pipeline.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The pipeline in two tasks. On the left, customer records are clustered into territories with five candidate methods and scored with four validity indices. On the right, a distance matrix is built inside each territory, the routes are optimized as a CVRP, and the result is drawn on a map. Figure 1 of the paper.
+{:.figcaption}
+
 ### Phase 1: draw the territories
 
 Each district keeps its existing number of branches, and customers are clustered on their scaled latitude and longitude into that many territories. We compare five clustering methods from different families:
@@ -112,6 +117,11 @@ Daily sales routes before and after the two-phase redesign.
 {:.figcaption}
 
 Across the four multi-branch districts the design needs 18 fewer routes than the baseline of 86, about 21%. Place E goes the other way: with no territory to redraw, enforcing the time budget explicitly requires one more route than the partner currently deploys.
+
+[![Four street maps with optimized sales routes drawn as coloured lines through customer locations, for Place A_2, Place B_2, Place E and Place D_1](/assets/img/blog/cluvrp/fig4-optimized-routes.jpg){:width="2239" height="1924" loading="lazy"}](/assets/img/blog/cluvrp/fig4-optimized-routes.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Optimized routes for four of the redesigned territories. Each line is one daily sales route that fits within the eight-hour budget. Figure 4 of the paper. Map data © OpenStreetMap contributors.
+{:.figcaption}
 
 ## What we learned
 
