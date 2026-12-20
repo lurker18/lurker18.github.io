@@ -59,6 +59,20 @@ The direction of each family, briefly:
 - **Adaptation.** LoRA (low-rank adaptation) trains a pair of small matrices beside each frozen weight matrix. QLoRA does the same on a frozen 4-bit base.
 - **Systems.** In speculative decoding, a small draft model proposes several tokens and the target model verifies them in one parallel pass, giving 2 to 3x wall-clock speedups without quality loss.
 
+Two of these families are easier to see than to describe. The first is sparse attention, which computes only part of the full token-by-token attention grid.
+
+[![Five square attention grids side by side, each with a different pattern of filled cells, labelled LongNet, StreamingLLM, LM-Infinite, MInference and XAttention](/assets/img/blog/lightweight-llms/fig1-sparse-attention-masks.png){:width="2570" height="811" loading="lazy"}](/assets/img/blog/lightweight-llms/fig1-sparse-attention-masks.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Five sparse attention patterns from recent LLMs, each drawn as a grid of which tokens attend to which. The filled cells differ from method to method, from dilated blocks to a sliding window with a few cached first tokens to vertical and diagonal lines, but every pattern leaves much of the grid empty. Figure 1 of the paper.
+{:.figcaption}
+
+The second is the KV cache, the object that the runtime-memory and systems families both work on.
+
+[![Two stacked diagrams: self-attention computed from the query, key and value of every input token, and self-attention where the keys and values of earlier tokens sit in a KV cache and only the new tokens are processed](/assets/img/blog/lightweight-llms/fig3-kv-caching.png){:width="2364" height="2219" loading="lazy"}](/assets/img/blog/lightweight-llms/fig3-kv-caching.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Self-attention without a KV cache (top) and with one (bottom). With the cache, the keys and values of earlier tokens are kept from previous steps and only the new tokens are processed, so each step loads and writes less memory. Figure 3 of the paper.
+{:.figcaption}
+
 ## Key findings
 
 Results quoted from different papers come from different models, datasets and hardware, so they are not directly comparable. We therefore ran our own comparison.

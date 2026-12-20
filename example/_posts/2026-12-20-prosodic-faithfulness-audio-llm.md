@@ -41,6 +41,11 @@ We separate three questions:
 
 ## How it works
 
+[![Four-row diagram of the audit: datasets, the four probe conditions, the measures, and the use–explain gap grid](/assets/img/blog/prosodic-faithfulness/fig1-audit-overview.png){:width="3121" height="1558" loading="lazy"}](/assets/img/blog/prosodic-faithfulness/fig1-audit-overview.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The audit in four steps: three corpora in two roles, four matched versions of each utterance under one prompt, the measures taken from matched pairs, and a grid that crosses the size of the flattening effect with the cue the explanation names. The two warning cells of that grid are the mismatches, UA and OA. Figure 1 of the paper.
+{:.figcaption}
+
 ### Four matched conditions
 
 Every utterance is presented in four versions that share the same words and the same prompt.
@@ -89,6 +94,11 @@ Same-text accuracy, reliance margin and gap rates. Values for label-order unstab
 **Probe stability.** Before reading any reliance value, we reverse the label order in the prompt and require an agreement of at least 0.60. Qwen2-Audio, Qwen2.5-Omni and Kimi-Audio pass, with agreement from 0.88 to 0.92. Phi-4 reaches 0.28 and WavLLM 0.57. SALMONN reaches 0.00 because it echoes the first label, so we report no further results for it. We make effect claims only for the three stable models.
 
 **Hearing is not using.** Qwen2-Audio has the highest same-text accuracy, yet its margin is negative on both corpora. Kimi-Audio has the lowest accuracy of the stable three and is the only model whose margin is reliably positive on both (on IEMOCAP, mPR 0.174 against AS 0.064).
+
+[![Dot plot of the reliance margin with confidence intervals for five models on IEMOCAP and CREMA-D](/assets/img/blog/prosodic-faithfulness/fig2-reliance-margin.png){:width="1936" height="1482" loading="lazy"}](/assets/img/blog/prosodic-faithfulness/fig2-reliance-margin.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The reliance margin of each model on IEMOCAP (circles) and CREMA-D (squares) with 95% confidence intervals. The dashed line marks a margin of zero, where flattening moves the answer no more than resynthesis alone; only Kimi-Audio sits clearly to its right on both corpora, and the models marked † are label-order unstable. Figure 2 of the paper.
+{:.figcaption}
 
 **Using is not saying.** Kimi-Audio's UA is 0.28, and 89% of the explanations we score as words-based simply echo the transcript.
 

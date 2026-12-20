@@ -41,6 +41,11 @@ Earlier work reduced drift by reusing the original query. We apply the same prin
 
 ## How GREMS works
 
+[![Diagram of the two GREMS stages: Multiple Search on the left and Global Reranking on the right](/assets/img/blog/grems/fig1-grems-framework.png){:width="2190" height="827" loading="lazy"}](/assets/img/blog/grems/fig1-grems-framework.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The whole pipeline. On the left, the original query and the LLM-written hypothetical documents are encoded and each one runs its own search, giving every retrieved document a local score. On the right, a cross-encoder scores each candidate against the original query, the two scores are combined, and the top 1000 are kept. Figure 1 of the paper.
+{:.figcaption}
+
 ### 1. Multiple Search
 
 The LLM is instructed to write a paragraph that answers the query, and generates $$N$$ hypothetical documents. The original query and the $$N$$ documents are each embedded with an unsupervised contrastive encoder, which gives $$N + 1$$ search vectors.
@@ -64,6 +69,11 @@ Here $$w$$ is the weight of the original query. The top 1000 documents by global
 | Global (GSS) | Both of the above | Weighted sum after normalisation |
 
 The three scores used by GREMS.
+{:.figcaption}
+
+[![Four panels showing how the local, original and global similarity scores are computed and then used to rerank documents](/assets/img/blog/grems/fig2-similarity-scores.png){:width="2190" height="538" loading="lazy"}](/assets/img/blog/grems/fig2-similarity-scores.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+How the three scores fit together, with illustrative numbers. In the last panel, document C has a lower local score than document B but a higher original score, so it ends up with the higher global score and is ranked first. Figure 2 of the paper.
 {:.figcaption}
 
 ## Experiments
@@ -102,9 +112,19 @@ With a MiniLM cross-encoder, GREMS is ahead of every baseline on MAP and nDCG@10
 
 **The original query deserves most of the weight.** An original-to-local ratio of 8:2 gave the best average performance. Weighting the original query even more loses the benefit of expansion, and weighting it less lets the noise back in.
 
+[![Line charts for DL19 and DL20 of Recall@1000, nDCG@10 and MAP as the original-to-local weight ratio goes from 10:0 to 0:10](/assets/img/blog/grems/fig4-weight-ratio.png){:width="2181" height="1041" loading="lazy"}](/assets/img/blog/grems/fig4-weight-ratio.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Retrieval quality on DL19 and DL20 as the weight shifts from the original query (left end) to the hypothetical documents (right end), with GPT-3.5-Turbo and MiniLM (L6). MAP and nDCG@10 are highest around 8:2 and fall steadily once the local score gets more weight; Recall@1000 holds up longer before it drops too. Figure 4 of the paper.
+{:.figcaption}
+
 **A fixed weight beats an adaptive one.** We tried setting $$w$$ per query from an LLM's rating of query difficulty. The fixed $$w = 0.8$$ was better on every dataset we tested: DL19 MAP was 0.5538 against 0.4923, and FiQA nDCG@10 was 38.7 against 20.3.
 
 **More hypothetical documents bring little.** Going from $$N = 8$$ to $$N = 12$$ on DL19 adds 0.0049 MAP and 0.0031 nDCG@10, at a 34.49% higher time to first token (TTFT).
+
+[![Line charts for DL19 and DL20 of Recall, nDCG and MAP as the number of hypothetical documents N and the number of retrieved documents k are varied, with HyDE shown for comparison](/assets/img/blog/grems/fig3-n-k-variation.png){:width="2157" height="1176" loading="lazy"}](/assets/img/blog/grems/fig3-n-k-variation.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Recall, nDCG and MAP on DL19 and DL20 when $$N$$ goes from 4 to 12 (top axis) or $$k$$ from 750 to 1750 (bottom axis), with GPT-3.5-Turbo and MiniLM (L6). The GREMS curves are almost flat, and they stay above the grey HyDE lines for every metric. Figure 3 of the paper.
+{:.figcaption}
 
 **The extra cost is moderate.** With LLaMA-3.1 (405B), GREMS adds roughly 1 to 3 seconds of TTFT over HyDE on DL19 and DL20, while nDCG@10 rises from 0.6063 to 0.7581 on DL19 and from 0.5795 to 0.7378 on DL20. In that same comparison HyDE is marginally ahead on SciFact (0.6953 against 0.6944) and TREC-News (0.4652 against 0.4525).
 

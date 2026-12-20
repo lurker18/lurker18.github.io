@@ -13,7 +13,7 @@ This post introduces our paper, **PROGRAM: Programmatic Retrieval Optimization w
 
 **Authors:** Gun Il Kim, Jungkyu Shin, Jong Wook Kim, Beakcheol Jang (Yonsei University and Sangmyung University)  
 **Venue:** Findings of the Association for Computational Linguistics: ACL 2026, pages 21685–21699  
-**Links:** [Paper](https://aclanthology.org/2026.findings-acl.1090/) · [PDF](https://aclanthology.org/2026.findings-acl.1090.pdf) · [Code](https://github.com/lurker18/PROGRAM) · [Video](https://aclanthology.org/2026.findings-acl.1090.mp4)
+**Links:** [Paper](https://aclanthology.org/2026.findings-acl.1090/) · [PDF](https://aclanthology.org/2026.findings-acl.1090.pdf) · [Code](https://github.com/lurker18/PROGRAM) · [Video](https://www.youtube.com/watch?v=EHYyh5yXc5o)
 {:.note title="Paper"}
 
 - Table of Contents
@@ -27,6 +27,15 @@ PROGRAM therefore asks the LLM to pick the reasoning "programs" a question calls
 
 Across five benchmarks and four LLM backbones, this gives up to a 24% relative improvement on HotPotQA and 13.2% on MedQA over strong baselines such as FLARE, ProbTree and Self-RAG.
 
+## Video
+
+<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;margin:1.5rem 0">
+  <iframe src="https://www.youtube-nocookie.com/embed/EHYyh5yXc5o" title="ACL 2026 talk: PROGRAM" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
+
+Our ACL 2026 talk on the paper (9 minutes 30 seconds).
+{:.figcaption}
+
 ## The problem: retrieval without logical structure
 
 Active RAG methods already decide *when* to retrieve. FLARE triggers retrieval when the model produces low-confidence tokens, and Self-RAG trains the model to emit reflection tokens that critique its own output. Both are driven by token-level confidence and generic semantic matching, and neither has a high-level structure that says *what* to retrieve and *how*.
@@ -37,7 +46,7 @@ That is a real gap for multi-hop questions. A causal comparison needs evidence a
 
 Inspired by programmatic reasoning (Program-of-Thoughts, PAL), we apply "programmatic thinking" to the retrieval step itself. A question is mapped to one or more **program types**, and each program type produces its own sub-query and gathers its own evidence.
 
-![Example of PROGRAM on a 2WikiMultihopQA question](/assets/img/blog/program/program-example.png){:width="861" height="808" loading="lazy"}
+[![Example of PROGRAM on a 2WikiMultihopQA question](/assets/img/blog/program/program-example.png){:width="1723" height="1616" loading="lazy"}](/assets/img/blog/program/program-example.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
 
 An example from 2WikiMultihopQA with Mistral. Three active programs (Entity Linking, Relation Extraction, Simple Fact) each issue their own sub-query, and their evidence is reranked before the final chain-of-thought answer.
 {:.figcaption}
@@ -53,7 +62,7 @@ The Basic group covers fundamental reasoning operations. The Advanced group cove
 
 ## How PROGRAM works
 
-![Overall process of the PROGRAM framework](/assets/img/blog/program/program-framework.png){:width="1771" height="1292" loading="lazy"}
+[![Overall process of the PROGRAM framework](/assets/img/blog/program/program-framework.png){:width="3099" height="2262" loading="lazy"}](/assets/img/blog/program/program-framework.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
 
 The three stages of PROGRAM: Program-Type Selection, Iterative Active Program Pruning, and Final Answer Generation.
 {:.figcaption}

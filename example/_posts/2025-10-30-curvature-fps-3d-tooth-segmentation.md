@@ -40,7 +40,19 @@ Teeth are highly irregular objects, with sharp ridges, convex chewing surfaces a
 
 A good sampler for teeth has to do two things at once: preserve structure and keep the distribution even. Curvature-FPS does this in two stages, a curvature-based selection followed by FPS. Because it only changes which points are kept, we could put it in front of several different architectures with the same point budget.
 
+[![The same dental point cloud after Uniform Sampling, Farthest Point Sampling and Curvature-FPS, each shown as a 3D view, a top view and a side view](/assets/img/blog/curvature-fps/fig3-sampling-comparison.jpg){:width="2015" height="2316" loading="lazy"}](/assets/img/blog/curvature-fps/fig3-sampling-comparison.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+One scan after each of the three sampling methods (rows), as a 3D view, a top view and a side view, with colour following the x-coordinate. Uniform Sampling and FPS cover the arch evenly, while Curvature-FPS leaves the flat areas sparser and puts more of its points on the ridges and outlines of the teeth. Figure 3 of the paper.
+{:.figcaption}
+
 ## How it works
+
+The sampler is the middle stage of a three-stage pipeline: preprocessing, downsampling, then segmentation with one of four models.
+
+[![Three-stage pipeline diagram: input preprocessing, point cloud sampling with three methods, and four segmentation models](/assets/img/blog/curvature-fps/fig1-framework-overview.jpg){:width="2531" height="2054" loading="lazy"}](/assets/img/blog/curvature-fps/fig1-framework-overview.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The scan is first normalized, then downsampled with Uniform Sampling, FPS or Curvature-FPS, and finally segmented by PointNet, PointNet++, DGCNN or Point Transformer. The middle row sketches how the three samplers choose points differently on the same jaw. Figure 1 of the paper.
+{:.figcaption}
 
 ### 1. Estimate curvature at every point
 
@@ -68,6 +80,11 @@ The two sets are merged and duplicates are removed. If fewer than $$n$$ unique p
 
 **Data.** The 3DTeethSeg challenge dataset: 1,800 intraoral scans of upper and lower jaws from 900 patients, with each tooth labeled by the ISO (FDI) two-digit numbering system. We used 648 training, 72 validation and 180 test samples.
 
+[![Upper and lower jaw scans from the dataset next to a chart of the ISO two-digit tooth numbers](/assets/img/blog/curvature-fps/fig2-tooth-numbering.png){:width="1609" height="773" loading="lazy"}](/assets/img/blog/curvature-fps/fig2-tooth-numbering.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Sample upper and lower jaw scans from the training and test data (left) and the ISO tooth numbering chart (right). Teeth 17, 27, 37 and 47, which come up again below, are the rearmost molars of the four quadrants. Figure 2 of the paper.
+{:.figcaption}
+
 **Preprocessing.** Each point cloud is centred at the origin and min-max scaled to the range [-1, 1]. Every sampling method then keeps 24,000 points.
 
 **Models.** PointNet and PointNet++ (MLP-based), DGCNN (graph-based) and Point Transformer (attention-based). The first three are trained with Adam and Point Transformer with SGD, all with a cosine schedule and a cross-entropy loss with optional class weighting and label smoothing.
@@ -94,6 +111,11 @@ IoU / F1-score on the overall arch, for each model and sampling method.
 **The result holds for both arches.** We also evaluated the upper and lower arch separately. Point Transformer with Curvature-FPS is the top configuration in each, with an IoU of 0.9105 (upper) and 0.9075 (lower).
 
 **Boundaries look cleaner.** In the visual comparison, Uniform Sampling gives the noisiest output, with scattered misclassified points and jagged tooth boundaries. FPS is cleaner but still rough in deep grooves. With Curvature-FPS the boundaries are sharper and there are fewer errors in crevices and along the contact surfaces between teeth.
+
+[![Grid of segmented jaw renderings, four models by three sampling methods, with close-ups of circled regions below](/assets/img/blog/curvature-fps/fig4-segmentation-results.jpg){:width="1486" height="2019" loading="lazy"}](/assets/img/blog/curvature-fps/fig4-segmentation-results.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Predicted segmentations of one test scan, with a row per model and a column per sampling method; the lower block shows close-ups, with dashed ellipses marking the regions to compare. For PointNet, PointNet++ and Point Transformer the Curvature-FPS column has the cleanest teeth inside the ellipses, with fewer patches of the wrong colour and fewer holes, while the DGCNN row does not show the same improvement. Figure 4 of the paper.
+{:.figcaption}
 
 **Not all teeth are equally easy.** In the per-tooth analysis with Curvature-FPS, the boundary teeth (17, 27, 37 and 47 in the ISO numbering) get relatively lower IoU in all four models. Possible reasons are weak separation from neighbouring regions, data imbalance, and occlusion. Teeth with simpler, smoother geometry are segmented consistently well, while molars, with deep grooves and more variation between individuals, fluctuate more.
 

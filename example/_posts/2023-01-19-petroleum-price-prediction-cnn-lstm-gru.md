@@ -33,9 +33,19 @@ Crude oil contributes over 50% of the petroleum price, so petrol prices follow c
 
 A skip connection passes information around a block of layers. ResNet adds the input of a block to its output. DenseNet concatenates them, so the information from the initial input stays available all the way to the last layers and features can be reused.
 
+[![Diagram of a DenseNet block in which the output of every convolutional layer is passed by curved arrows to all later layers](/assets/img/blog/petroleum-price/fig1-densenet-skip-connections.png){:width="2321" height="841" loading="lazy"}](/assets/img/blog/petroleum-price/fig1-densenet-skip-connections.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+A DenseNet block with five convolutional layers. Each coloured arrow carries the feature maps of one layer forward to every later layer, where they are concatenated, so the earliest features are still available at the dense layer. Figure 1 of the paper.
+{:.figcaption}
+
 We take the concatenation form and apply it once: the original input window skips the whole CNN-RNN encoder and is joined to the encoder output right before the fully connected layers.
 
 ## How it works
+
+[![Architecture diagram of the proposed models: input window, two convolution and max-pooling stages, LSTM or GRU layers, a concatenating skip connection, dense layers and output](/assets/img/blog/petroleum-price/fig2-proposed-model-architecture.png){:width="2425" height="947" loading="lazy"}](/assets/img/blog/petroleum-price/fig2-proposed-model-architecture.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The two proposed models in one diagram: the input window goes through two convolution and max-pooling stages and then through either two LSTM layers or two GRU layers. The green arrow along the bottom is the skip connection, which carries the flattened input window around the whole encoder and concatenates it with the flattened recurrent output before the dense layers. Figure 2 of the paper.
+{:.figcaption}
 
 1. **Input.** A window of the past 14 days. The multivariate version has 7 variables per day: regular petrol, premium petrol, diesel, WTI, Brent, Dubai crude and heating oil. The univariate version keeps a single column.
 2. **CNN.** Two 1D convolutional layers, each followed by max pooling, extract local patterns across days and variables.
@@ -80,6 +90,11 @@ The table shows RMSE at three of the forecast horizons (lower is better).
 | CNN-GRU-Skip (M) | 0.0210 | 0.0238 | 0.0319 |
 
 RMSE for 1-, 5- and 10-day-ahead prediction, from Tables 1 and 2 of the paper.
+{:.figcaption}
+
+[![Ten line charts of Pearson correlation, MSE, MAE, RMSE and R-squared against prediction days 1 to 10, LSTM-based models on the left and GRU-based models on the right](/assets/img/blog/petroleum-price/fig3-metrics-by-horizon.jpg){:width="2008" height="2613" loading="lazy"}](/assets/img/blog/petroleum-price/fig3-metrics-by-horizon.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+All metrics for every forecast horizon from 1 to 10 days, with the LSTM family on the left and the GRU family on the right. The multivariate skip model (orange) has the highest correlation at almost every horizon and the lowest errors at day 10, while the univariate vanilla models (green) show sharp jumps in error around days 8 and 9. Figure 3 of the paper.
 {:.figcaption}
 
 - **Long horizons.** At 10 days the multivariate skip models are the best of their family on all four metrics. CNN-LSTM-Skip (M) reaches an $$R^2$$ of 0.9599, against 0.9366 for CNN-LSTM (M) and 0.8742 for the univariate vanilla LSTM. CNN-GRU-Skip (M) reaches 0.9540, against 0.9460 for CNN-GRU (M).

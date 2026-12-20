@@ -29,6 +29,11 @@ Our survey reviews both under one taxonomy. Following a systematic literature re
 
 Models such as ChatGPT and Gemini rely on massive datasets and billions of parameters. That scale raises concerns about energy efficiency, cost and accessibility, particularly for small and medium-sized enterprises and individual researchers.
 
+[![Chart of LLMs from 2020 to 2024 placed by year and training compute, coloured by developer](/assets/img/blog/efficient-llms-survey/fig1-training-compute-growth.png){:width="3265" height="1468" loading="lazy"}](/assets/img/blog/efficient-llms-survey/fig1-training-compute-growth.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Each box is a model, placed by year and by training compute on a logarithmic axis, and coloured by developer. Between GPT-3 and the largest 2024 models the requirement grows by roughly two orders of magnitude. Figure 1 of the paper. From the published article in ACM Computing Surveys, CC BY-NC-SA 4.0.
+{:.figcaption}
+
 We compare our survey with four existing ones. What we found missing was a single study of how compression and tuning methods interact, and of how they hold up in real-world, cross-domain and cross-lingual use.
 
 ## What the survey covers
@@ -44,9 +49,19 @@ We searched the ACM Digital Library, IEEE Xplore, Web of Science Master Journal,
 
 The search returned 505 articles. Screening titles and abstracts left 257, and reading the full texts removed another 134, which left the 123 studies in the survey.
 
+[![Flow diagram of the review in three columns: planning stage, execution stage and reporting stage](/assets/img/blog/efficient-llms-survey/fig2-slr-stages.jpg){:width="3265" height="1509" loading="lazy"}](/assets/img/blog/efficient-llms-survey/fig2-slr-stages.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The three stages of the review. Planning sets the research questions, search strategy and selection criteria; execution runs the search over six sites and applies the inclusion and exclusion criteria, going from 505 articles to 123; reporting follows the structure of the survey itself. Figure 2 of the paper. From the published article in ACM Computing Surveys, CC BY-NC-SA 4.0.
+{:.figcaption}
+
 ## The taxonomy
 
 The taxonomy has two branches, compression and tuning. The tables list each family with a few of the methods we discuss.
+
+[![Tree diagram of the taxonomy: compression and tuning branches, their families, sub-types and representative methods](/assets/img/blog/efficient-llms-survey/fig3-method-taxonomy.jpg){:width="2449" height="1762" loading="lazy"}](/assets/img/blog/efficient-llms-survey/fig3-method-taxonomy.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The full taxonomy as a tree. Compression splits into four families and tuning into three, and each sub-type on the right lists the representative methods reviewed in the survey; the tables below are a shorter version of the same structure. Figure 3 of the paper. From the published article in ACM Computing Surveys, CC BY-NC-SA 4.0.
+{:.figcaption}
 
 ### Compression (RQ1)
 

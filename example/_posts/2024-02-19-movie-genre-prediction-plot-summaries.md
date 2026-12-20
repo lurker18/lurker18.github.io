@@ -73,6 +73,11 @@ A value close to 1 means the top-ranked predictions are the relevant ones. We us
 nDCG@3 and F1-score for each model and text representation. Precision and recall are in the paper.
 {:.figcaption}
 
+[![Four bar charts comparing five models under TF-IDF and Bag-of-Words on nDCG@3, precision, recall and F1-score](/assets/img/blog/movie-genre-prediction/fig1-model-comparison.png){:width="2601" height="1981" loading="lazy"}](/assets/img/blog/movie-genre-prediction/fig1-model-comparison.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The five models under TF-IDF (blue bars) and Bag-of-Words (orange bars), one panel per metric. Logistic regression on TF-IDF is the tallest bar in every panel, and SGD and SVM fall the most when moved to Bag-of-Words; note that the vertical axes do not start at zero, so the gaps look larger than they are. Figure 1 of the paper. © 2024 IEEE. Reprinted from the ICAIIC 2024 proceedings.
+{:.figcaption}
+
 - **TF-IDF with logistic regression is the best combination.** It has the highest value on all four metrics: 0.504 nDCG@3, 0.602 precision, 0.654 recall and 0.628 F1-score.
 - **The F1 margin is small, the ranking margin is larger.** SGD and SVM follow closely on F1-score (0.610 and 0.607). On nDCG@3 the gap to SGD is about 0.03, and logistic regression is the only model above 0.5.
 - **With Bag-of-Words the picture is split.** Logistic regression still has the best nDCG@3 (0.485) and precision (0.589), but LightGBM has the best recall (0.646) and F1-score (0.613).

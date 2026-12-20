@@ -41,6 +41,11 @@ Instead of reading the question text, we describe each question with data the LM
 
 ## How it works
 
+[![Workflow diagram with three stacked stages: data pipeline, model comparison and evaluation results](/assets/img/blog/math-question-difficulty/fig1-system-workflow.png){:width="1206" height="1217" loading="lazy"}](/assets/img/blog/math-question-difficulty/fig1-system-workflow.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The workflow in three stages: the LMS tables from ABLE Tech are joined into a master table and reduced to one row per question, the classifiers are trained on a train/test split with cross-validation, and their difficulty predictions are scored with the evaluation metrics. The values inside the small tables only illustrate the layout and are not results. Figure 1 of the paper.
+{:.figcaption}
+
 ### 1. Building the master table
 
 The data come from ABLE Tech, a mathematics LMS platform for students from elementary to high school. A data pipeline joins student information with the record of each answered question into one master table. Students with unavailable information were excluded: the provided data had 8.15 million rows, and 3.12 million rows remained after preprocessing.
@@ -107,7 +112,17 @@ The difficulty classes are imbalanced, so accuracy and F1 alone may not be enoug
 Three-class difficulty classification for all 13 models. Precision, recall and MCC are in the paper.
 {:.figcaption}
 
+[![Horizontal bar chart of seven evaluation metrics for each of the 13 models](/assets/img/blog/math-question-difficulty/fig2-model-comparison.png){:width="2042" height="1026" loading="lazy"}](/assets/img/blog/math-question-difficulty/fig2-model-comparison.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+All seven metrics for each of the 13 models, drawn as horizontal bars from 0 to 1. The XGB bars reach furthest, random forest, GBM and CART follow closely, and LR, SVM and SGD stop far short, with AUC (green) the longest bar for every model. Figure 2 of the paper.
+{:.figcaption}
+
 XGBoost has the highest value on every metric: 0.857 accuracy, 0.859 precision, 0.857 recall, 0.858 F1, 0.961 AUC-ROC, 0.784 Kappa and 0.785 MCC. Random forest is the closest model, at 0.844 accuracy and 0.956 AUC-ROC, and a single decision tree (CART) already reaches 0.837 accuracy.
+
+[![Three stacked ROC plots, one per difficulty class, with one curve per model](/assets/img/blog/math-question-difficulty/fig3-roc-curves.jpg){:width="1369" height="2349" loading="lazy"}](/assets/img/blog/math-question-difficulty/fig3-roc-curves.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+ROC curves of the models, with one panel for each of the three difficulty classes. In every panel the boosting and tree-ensemble curves bunch together towards the top-left corner, while the SVM curve runs along or near the diagonal and logistic regression stays well below the ensembles. Figure 3 of the paper.
+{:.figcaption}
 
 ## What we learned
 

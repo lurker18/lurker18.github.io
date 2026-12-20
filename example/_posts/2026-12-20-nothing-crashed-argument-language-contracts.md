@@ -50,6 +50,11 @@ The class can itself depend on the backend: a free-text search argument is `user
 
 ## How it works
 
+[![Diagram of one tool call with two opposing language contracts, and the declare-then-enforce repair](/assets/img/blog/nothing-crashed/fig1-contract-overview.png){:width="2306" height="1815" loading="lazy"}](/assets/img/blog/nothing-crashed/fig1-contract-overview.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Top: a single call from a Chinese-speaking user carries a query that must match the language of the index and a note that must stay in the user's language, so no one language is right for the whole call. Bottom: the repair declares the contract per argument in the schema and has the client runtime enforce it before the call is sent. Figure 1 of the paper.
+{:.figcaption}
+
 **Declaration.** We test a prototype schema annotation, `x-language-contract`, an optional per-argument field (an OpenAPI extension or an extra key in an MCP input schema). For a tool that searches an English archive and saves a note, it looks like this:
 
 ```json
@@ -83,6 +88,11 @@ nDCG@20 on the two cross-language cells (zh and en are user languages). Compare 
 {:.figcaption}
 
 A Chinese query against the English index retrieves almost nothing (0.006 against 0.416), yet against the Chinese index the English query is the one that loses (0.103 against 0.173). No fixed language, English included, is right for both. Follow-up runs extend this to Persian, Russian and Korean users, to MIRACL Wikipedia indexes, and to a BGE-M3 dense retriever, where the gap is smaller but still significant.
+
+[![Line chart for Qwen and Mistral in which the Chinese-valued and English-valued query lines cross between the English and Chinese index](/assets/img/blog/nothing-crashed/fig2-backend-reversal.png){:width="1649" height="969" loading="lazy"}](/assets/img/blog/nothing-crashed/fig2-backend-reversal.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Retrieval quality of a Chinese-valued query (solid blue) and an English-valued query (dashed orange) on each index, as a percentage of what a native-language query reaches on that index. The lines cross for both models: the English value comes close to the ceiling on the English index and falls to about 40% on the Chinese one, while the Chinese value does the opposite. Figure 2 of the paper.
+{:.figcaption}
 
 **Does enforcement recover it?** Applied to the autonomous calls, the mediator lifts Qwen from 0.034 to 0.405 and Mistral from 0.343 to 0.409 on the English index, level with the best fixed policy there. One result goes the other way: for Mistral with English users on the Chinese index, mediation is 0.011 below the autonomous call (not significant).
 

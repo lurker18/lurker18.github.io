@@ -58,6 +58,11 @@ $$
 
 Here $$\mathrm{CUI}$$ is the guidance vector from the LSTM, $$V_g$$ holds the CNN features of the n-gram, $$S_{j-1}$$ is the previous hidden state, and the three weight matrices are learned. A softmax over the n-grams turns the scores into attention weights, and the context vector is the weighted sum of the n-gram features.
 
+[![Diagram of the guided attention step: the concept features and the previous hidden state are combined with the CNN n-gram features, a softmax gives attention weights, and the resulting context vector feeds the post-attention LSTM](/assets/img/blog/hsga/fig4-guided-attention.png){:width="2059" height="1436" loading="lazy"}](/assets/img/blog/hsga/fig4-guided-attention.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The attention step for one predicted code. Inside the dashed box, the concept features from the LSTM are combined with the previous hidden state and the n-gram features from the CNN, and a softmax turns the result into the weights that form the context vector passed to the post-attention LSTM. Figure 4 of the paper. From the published article in IEEE Access, CC BY-NC-ND 4.0.
+{:.figcaption}
+
 ### 4. Prediction
 
 A final LSTM layer produces the output for the task at hand. Training uses a binary cross-entropy loss, computed over all 285 category labels in the multi-label case.
@@ -95,9 +100,19 @@ HSGA against the three attention-based baselines in all scenarios.
 
 HSGA has the best score in five of the six rows. The exception is AUPRC in the Top 20 scenario, where MNN is ahead with 0.77 against 0.75. The plain CNN and LSTM baselines, not shown in the table, reach a Top 20 AUROC of 0.69 and 0.68.
 
+[![ROC curves of HSGA and five baselines for the Top 20 scenario, with the area under each curve given in the legend](/assets/img/blog/hsga/fig5-top20-roc.png){:width="1653" height="1249" loading="lazy"}](/assets/img/blog/hsga/fig5-top20-roc.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+ROC curves of all six models in the Top 20 scenario. HSGA (dark blue) has the largest area under the curve at 0.87, ahead of MNN at 0.79 and CNN + attention at 0.76, while the plain CNN and LSTM are lowest. Figure 5 of the paper. From the published article in IEEE Access, CC BY-NC-ND 4.0.
+{:.figcaption}
+
 ## What we learned
 
 **The guidance is what makes the difference.** CNN + attention differs from HSGA only in the guidance step. Adding it raises Top 20 AUROC from 0.76 to 0.87, CCS macro AUROC from 0.75 to 0.82, and ICD-9 micro recall from 0.74 to 0.84.
+
+[![Three ROC plots for the diagnosis category scenario, one each for HSGA, CNN with attention and plain CNN, each showing a micro-average and a macro-average curve](/assets/img/blog/hsga/fig6-ccs-roc.png){:width="2462" height="829" loading="lazy"}](/assets/img/blog/hsga/fig6-ccs-roc.png){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Micro- and macro-average ROC curves in the diagnosis category (CCS) scenario for (a) HSGA, (b) CNN + attention and (c) the plain CNN. The areas under the curves fall from 0.79 and 0.82 with guidance to 0.74 and 0.75 without it, and to 0.62 and 0.68 without any attention. Figure 6 of the paper. From the published article in IEEE Access, CC BY-NC-ND 4.0.
+{:.figcaption}
 
 **Knowledge helps, wherever it comes from.** MNN, which adds ICD codes to the notes, is the strongest baseline in most rows. HSGA still improves on it in the CCS scenario, with 0.82 against 0.77 macro AUROC and 0.79 against 0.73 micro AUROC.
 

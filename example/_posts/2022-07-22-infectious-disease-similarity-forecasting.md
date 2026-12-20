@@ -56,6 +56,11 @@ The nine diseases are pertussis, hepatitis A, chicken pox, shigellosis, hemorrha
 
 For each disease and source we compare the weekly volume of web data with the weekly number of infected people, using the Pearson correlation coefficient (PCC). We read a value above 0.1 as a quantitative relationship and a value above 0.3 as a clear one.
 
+[![Nine line charts, one per disease, each plotting weekly official case counts together with news, social media and search query volumes over 100 weeks](/assets/img/blog/infectious-disease-similarity/fig2-weekly-time-series.jpg){:width="1700" height="1448" loading="lazy"}](/assets/img/blog/infectious-disease-similarity/fig2-weekly-time-series.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The raw material of the comparison: for each of the nine diseases, the official weekly case count (black, left axis) is drawn over the volume of news, SNS and search query data on a 0 to 1 scale (red, green and blue, right axis). In some panels a web curve rises and falls with the cases, in others it hardly follows them, and the PCC puts a number on that difference. Figure 2 of the paper. Reprinted from Journal of Biomedical Informatics 133, 104148, © 2022 Elsevier Inc.
+{:.figcaption}
+
 ### Prediction
 
 We forecast weekly case counts with a sequence-to-sequence (Seq2Seq) model, a neural network with an encoder and a decoder that maps one sequence to another. Each side has one LSTM layer with 32 memory cells. The model reads 20 weeks and predicts the next 2. We train on 70% of the series and test on the remaining 30%. Prediction accuracy is the PCC between predicted and actual case counts, and the error is the root mean square error (RMSE).
@@ -97,6 +102,11 @@ Seq2Seq prediction, averaged over the nine diseases.
 
 Adding any of the three sources raises the average accuracy, in the order SNS, news, search queries. The results differ a lot between diseases: malaria is predicted with an accuracy of 0.96 using tweets, while legionellosis stays at 0.07 with news and 0.04 with search queries.
 
+[![Nine line charts, one per disease, comparing the actual weekly case counts with the forecasts of the model that also uses social media data](/assets/img/blog/infectious-disease-similarity/fig12-sns-prediction.jpg){:width="1900" height="1538" loading="lazy"}](/assets/img/blog/infectious-disease-similarity/fig12-sns-prediction.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+Forecasts of the model that uses official counts together with SNS data (green dashed) against the actual weekly cases (black). Left of the vertical dashed line at week 70 is the training period and right of it is the test period, where the malaria forecast stays close to the real curve while the chicken pox and hepatitis A forecasts overshoot. Figure 12 of the paper. Reprinted from Journal of Biomedical Informatics 133, 104148, © 2022 Elsevier Inc.
+{:.figcaption}
+
 ## What we learned
 
 **More presence on the web, more similarity.** Diseases with more news articles and tweets also have more infected people and a higher similarity, with malaria on SNS as the exception. In other words, the more often a disease occurs, the more often it appears online, and the better the two curves agree.
@@ -110,6 +120,11 @@ Adding any of the three sources raises the average accuracy, in the order SNS, n
 We checked each of these relationships with a significance test over all 126 ways of choosing five of the nine diseases, and each was supported at a p-value below 0.05.
 
 **A public system.** We built and operated a web-based system that shows, for a chosen disease and date, the weekly trends of the official and web data and their similarity under four measures: Pearson, Spearman, cosine and Euclidean.
+
+[![Block diagram of the web system with three layers: web front-end, web back-end and data collection](/assets/img/blog/infectious-disease-similarity/fig8-system-architecture.jpg){:width="1200" height="1159" loading="lazy"}](/assets/img/blog/infectious-disease-similarity/fig8-system-architecture.jpg){:.no-push-state .no-mark-external title="Open the full-resolution figure"}
+
+The system has three layers. The data collection layer stores the KCDC outbreak statistics and the news, SNS and search query data in a database, the web back-end turns a user's request into a query and returns the results as JSON, and the web front-end calculates the similarities and draws the charts. Figure 8 of the paper. Reprinted from Journal of Biomedical Informatics 133, 104148, © 2022 Elsevier Inc.
+{:.figcaption}
 
 ## Limitations
 
