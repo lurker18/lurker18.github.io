@@ -42,8 +42,8 @@ logo:                  /assets/img/profile/Kim Gun Il_M.jpg
 # This should be the same author as first entry in `_data/authors.yml`.
 author:
   # Used by `jekyll-feed`:
-  name:                <Gun Il> <Kim>
-  email:               <kim_gunil_94@yonsei.ac.kr>
+  name:                Gun Il Kim
+  email:               kim_gunil_94@yonsei.ac.kr
   # # Used by `jekyll-seo-tag`:
   # twitter:             <username>
 
