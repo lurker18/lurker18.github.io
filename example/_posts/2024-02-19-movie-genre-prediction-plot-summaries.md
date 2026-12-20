@@ -6,6 +6,11 @@ description: >
   models and two text representations for predicting movie genres from plot summaries.
 venue: "ICAIIC 2024"
 paper_year: 2024
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/movie-genre-prediction-plot-summaries.jpg
+  width: 760
+  height: 579
 ---
 
 This post introduces our paper, **An Approach on Improving the Recommender System: Predicting Movie Genres Based on Plot Summaries**, published in the proceedings of the *2024 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)*.

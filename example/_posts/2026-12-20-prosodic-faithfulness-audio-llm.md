@@ -6,6 +6,11 @@ description: >
   emotion by citing the voice actually respond when pitch and energy are flattened.
 venue: "AAAI 2027"
 paper_year: 2027
+topic: multimodal
+thumb:
+  path: /assets/img/blog/thumbs/prosodic-faithfulness-audio-llm.jpg
+  width: 760
+  height: 379
 ---
 
 This post introduces our paper, **Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations**, accepted at *AAAI 2027*.

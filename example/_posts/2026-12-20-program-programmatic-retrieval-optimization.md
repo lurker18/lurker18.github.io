@@ -6,6 +6,12 @@ description: >
   execution of reasoning programs, then prunes them with a statistical test.
 venue: "Findings of ACL 2026"
 paper_year: 2026
+paper_date: 2026-07-02
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/program-programmatic-retrieval-optimization.jpg
+  width: 760
+  height: 554
 ---
 
 This post introduces our paper, **PROGRAM: Programmatic Retrieval Optimization with Generative Reasoning and Augmented Multi-queries**, published in *Findings of ACL 2026*.

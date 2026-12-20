@@ -6,6 +6,11 @@ description: >
   discharge note to guide attention when predicting the diagnoses of the next admission.
 venue: "IEEE Access 2023"
 paper_year: 2023
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/hsga-hybrid-lstm-cnn-self-guided-attention.jpg
+  width: 760
+  height: 530
 ---
 
 This post introduces our paper, **HSGA: A Hybrid LSTM-CNN Self-Guided Attention to Predict the Future Diagnosis From Discharge Narratives**, published in *IEEE Access*.

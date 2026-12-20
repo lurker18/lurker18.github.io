@@ -1,66 +1,161 @@
 ---
-# Lists posts under one heading per year, from `start_year` up to the current year
-# (newest first). Unlike the theme's `list` layout, every year in the range gets a
-# heading, even when it has no posts yet, and posts older than `start_year` are left out.
+# A visual list of posts grouped by year (newest first), built for paper introductions:
+# a summary with a posts-per-year chart, topic filters, and one card per post.
 #
 # A post is filed under the year of its date, unless its front matter sets `paper_year`
-# (e.g. a paper accepted for next year's conference: `paper_year: 2027`). The range grows
-# to include the latest `paper_year`, so such a post gets its own heading.
+# (e.g. a paper accepted for next year's conference). The range grows to include the
+# latest `paper_year`.
 #
-# Front matter options on the page that uses this layout:
-#   start_year: 2021      # first year to show (default: 2021)
-#   end_year:   2026      # last year to show (default: current year or latest post year)
-#   category:   example   # only list posts from this category (default: all posts)
-#   tag:        nlp       # only list posts with this tag (default: all posts)
-#   empty_text: ...       # text shown under a year without posts
+# Optional post front matter used by the cards:
+#   venue:      "Findings of ACL 2026"    # shown as a label; "(under revision)" marks it as under review
+#   paper_year: 2027                      # year heading to file the post under
+#   paper_date: 2026-07-02                # publication date shown on the card (default: the post's date)
+#   topic:      nlp                       # one of the ids in the page's `topics`
+#   thumb:      { path, width, height }   # small image shown on the card
+#
+# Options on the page that uses this layout:
+#   start_year: 2022          # first year to show (default: 2021)
+#   end_year:   2027          # last year (default: current year or latest paper_year)
+#   category / tag            # only list posts from this category or tag (default: all posts)
+#   item_singular / item_plural   # e.g. paper / papers (default: post / posts)
+#   topics:                   # filter chips: list of { id, name, color }
+#   empty_text                # text under a year without posts
 layout: page
 ---
 
 {{ content }}
 
 {% assign posts = site.categories[page.category] | default:site.tags[page.tag] | default:site.posts %}
-
-{% assign date_formats = site.data.strings.date_formats             %}
-{% assign list_entry   = date_formats.list_entry | default:"%d %b" %}
-
-{% assign this_year  = site.time | date:"%Y" | plus:0                 %}
-{% assign start_year = page.start_year | default:2021 | plus:0        %}
-{% assign end_year   = page.end_year | default:this_year | plus:0     %}
-{% assign empty_text = page.empty_text | default:"No posts yet."      %}
+{% assign this_year  = site.time | date:"%Y" | plus:0 %}
+{% assign start_year = page.start_year | default:2021 | plus:0 %}
+{% assign end_year   = page.end_year | default:this_year | plus:0 %}
+{% assign empty_text = page.empty_text | default:"No posts yet." %}
+{% assign one  = page.item_singular | default:"post" %}
+{% assign many = page.item_plural | default:"posts" %}
+{% assign topics = page.topics %}
 
 {% unless page.end_year %}
   {% for post in posts %}
     {% if post.paper_year %}
-      {% assign post_year = post.paper_year | plus:0 %}
-      {% if post_year > end_year %}{% assign end_year = post_year %}{% endif %}
+      {% assign py = post.paper_year | plus:0 %}
+      {% if py > end_year %}{% assign end_year = py %}{% endif %}
     {% endif %}
   {% endfor %}
 {% endunless %}
 
-<p class="faded fine">
-  {% for year in (start_year..end_year) reversed %}
-    <a href="#y-{{ year }}">{{ year }}</a>{% unless forloop.last %} &middot; {% endunless %}
+{% assign total = 0 %}
+{% assign n_review = 0 %}
+{% assign n_soon = 0 %}
+{% assign max_n = 1 %}
+{% for year in (start_year..end_year) %}
+  {% assign n = 0 %}
+  {% for post in posts %}
+    {% if post.paper_year %}{% assign py = post.paper_year | plus:0 %}{% else %}{% assign py = post.date | date:"%Y" | plus:0 %}{% endif %}
+    {% if py == year %}
+      {% assign n = n | plus:1 %}
+      {% assign v = post.venue | downcase %}
+      {% if v contains "under rev" %}{% assign n_review = n_review | plus:1 %}{% elsif py > this_year %}{% assign n_soon = n_soon | plus:1 %}{% endif %}
+    {% endif %}
   {% endfor %}
-</p>
-
-{% for year in (start_year..end_year) reversed %}
-  <h2 id="y-{{ year }}" class="hr-bottom">{{ year }}</h2>
-  {% capture items %}
-    {% for post in posts %}
-      {% if post.paper_year %}
-        {% assign post_year = post.paper_year | plus:0 %}
-      {% else %}
-        {% assign post_year = post.date | date:"%Y" | plus:0 %}
-      {% endif %}
-      {% if post_year == year %}
-        {% include components/post-list-item.html post=post format=list_entry %}
-      {% endif %}
-    {% endfor %}
-  {% endcapture %}
-  {% assign items = items | strip %}
-  {% if items != "" %}
-    <ul class="related-posts">{{ items }}</ul>
-  {% else %}
-    <p class="faded fine">{{ empty_text }}</p>
-  {% endif %}
+  {% assign total = total | plus:n %}
+  {% if n > max_n %}{% assign max_n = n %}{% endif %}
 {% endfor %}
+{% assign n_out = total | minus:n_review | minus:n_soon %}
+
+<div class="pb">
+  <input class="pb-radio" type="radio" name="pb-topic" id="pb-f-all" checked>
+  {% for t in topics %}<input class="pb-radio" type="radio" name="pb-topic" id="pb-f-{{ t.id }}">{% endfor %}
+
+  <section class="pb-summary">
+    <div class="pb-stats">
+      <div class="pb-stat pb-stat--main"><b>{{ total }}</b><span>{{ many }}</span></div>
+      <div class="pb-stat"><b>{{ n_out }}</b><span>published</span></div>
+      <div class="pb-stat"><b>{{ n_soon }}</b><span>to appear</span></div>
+      <div class="pb-stat"><b>{{ n_review }}</b><span>under review</span></div>
+    </div>
+    <div class="pb-chartwrap">
+      <p class="pb-eyebrow">{{ many | capitalize }} per year</p>
+      <nav class="pb-chart" aria-label="{{ many | capitalize }} per year">
+        {% for year in (start_year..end_year) %}
+          {% assign n = 0 %}
+          {% for post in posts %}
+            {% if post.paper_year %}{% assign py = post.paper_year | plus:0 %}{% else %}{% assign py = post.date | date:"%Y" | plus:0 %}{% endif %}
+            {% if py == year %}{% assign n = n | plus:1 %}{% endif %}
+          {% endfor %}
+          <a class="pb-bar no-push-state no-mark-external" href="#y-{{ year }}" style="--n:{{ n }};--max:{{ max_n }}" title="{{ n }} in {{ year }}"><span class="pb-bar__n">{{ n }}</span><span class="pb-bar__col"></span><span class="pb-bar__y">{{ year }}</span></a>
+        {% endfor %}
+      </nav>
+    </div>
+  </section>
+
+  {% if topics %}
+  <div class="pb-filter" role="group" aria-label="Filter by topic">
+    <label for="pb-f-all">All <span>{{ total }}</span></label>
+    {% for t in topics %}
+      {% assign tn = posts | where:"topic", t.id | size %}
+      <label for="pb-f-{{ t.id }}" style="--tc:{{ t.color | default:'currentColor' }}"><i></i>{{ t.name }} <span>{{ tn }}</span></label>
+    {% endfor %}
+  </div>
+  <style>
+    #pb-f-all:checked ~ .pb-filter label[for="pb-f-all"]{% for t in topics %}, #pb-f-{{ t.id }}:checked ~ .pb-filter label[for="pb-f-{{ t.id }}"]{% endfor %} { color: #fff; background: var(--accent-color); border-color: var(--accent-color); }
+    #pb-f-all:checked ~ .pb-filter label[for="pb-f-all"] span{% for t in topics %}, #pb-f-{{ t.id }}:checked ~ .pb-filter label[for="pb-f-{{ t.id }}"] span{% endfor %} { color: #fff; background: rgba(255,255,255,.28); }
+    #pb-f-all:focus-visible ~ .pb-filter label[for="pb-f-all"]{% for t in topics %}, #pb-f-{{ t.id }}:focus-visible ~ .pb-filter label[for="pb-f-{{ t.id }}"]{% endfor %} { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    {% for t in topics %}
+    #pb-f-{{ t.id }}:checked ~ .pb-years .pb-card:not([data-topic="{{ t.id }}"]) { display: none; }
+    #pb-f-{{ t.id }}:checked ~ .pb-years .pb-year:not(:has(.pb-card[data-topic="{{ t.id }}"])) { display: none; }
+    #pb-f-{{ t.id }}:checked ~ .pb-years .pb-year__h small { display: none; }
+    {% endfor %}
+  </style>
+  {% endif %}
+
+  <div class="pb-years">
+  {% for year in (start_year..end_year) reversed %}
+    {% assign n = 0 %}
+    {% capture cards %}
+      {% for post in posts %}
+        {% if post.paper_year %}{% assign py = post.paper_year | plus:0 %}{% else %}{% assign py = post.date | date:"%Y" | plus:0 %}{% endif %}
+        {% if py == year %}
+          {% assign n = n | plus:1 %}
+          {% assign v = post.venue | downcase %}
+          {% assign status = "out" %}
+          {% if v contains "under rev" %}{% assign status = "review" %}{% elsif py > this_year %}{% assign status = "soon" %}{% endif %}
+          {% assign title = post.title %}
+          {% assign venue = nil %}
+          {% if post.venue %}
+            {% assign title = post.title | split:" (" | first %}
+            {% assign venue = post.venue | split:" (" | first %}
+          {% endif %}
+          {% assign topic = nil %}
+          {% for t in topics %}{% if t.id == post.topic %}{% assign topic = t %}{% endif %}{% endfor %}
+          <article class="pb-card{% unless post.thumb %} pb-card--plain{% endunless %}" data-topic="{{ post.topic | default:'none' }}">
+            {% if post.thumb %}
+              <div class="pb-card__thumb"><img src="{{ post.thumb.path | relative_url }}" alt="" width="{{ post.thumb.width }}" height="{{ post.thumb.height }}" loading="lazy"></div>
+            {% endif %}
+            <div class="pb-card__body">
+              <p class="pb-card__meta">
+                {% if venue %}<span class="pb-venue">{{ venue }}</span>{% endif %}
+                {% if status == "review" %}<span class="pb-pill pb-pill--review">Under review</span>{% elsif status == "soon" %}<span class="pb-pill pb-pill--soon">To appear</span>{% endif %}
+              </p>
+              <h3 class="pb-card__title"><a href="{{ post.url | relative_url }}">{{ title }}</a></h3>
+              {% if post.description %}<p class="pb-card__desc">{{ post.description | strip }}</p>{% endif %}
+              <p class="pb-card__foot">
+                {% if topic %}<span class="pb-topic" style="--tc:{{ topic.color | default:'currentColor' }}"><i></i>{{ topic.name }}</span>{% endif %}
+                {% if status == "out" %}{% assign shown = post.paper_date | default:post.date %}<time datetime="{{ shown | date_to_xmlschema }}">{{ shown | date:"%b %Y" }}</time>{% endif %}
+                {% if post.content contains "youtube-nocookie.com/embed" %}<span class="pb-video">Talk video</span>{% endif %}
+              </p>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    <section class="pb-year">
+      <h2 id="y-{{ year }}" class="pb-year__h"><span>{{ year }}</span><small>{{ n }} {% if n == 1 %}{{ one }}{% else %}{{ many }}{% endif %}</small></h2>
+      {% if n > 0 %}
+        <div class="pb-cards">{{ cards }}</div>
+      {% else %}
+        <p class="pb-empty">{{ empty_text }}</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+  </div>
+</div>

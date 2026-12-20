@@ -6,6 +6,11 @@ description: >
   three difficulty levels and compares 13 machine learning models on the task.
 venue: "PLOS ONE 2023"
 paper_year: 2023
+topic: applied
+thumb:
+  path: /assets/img/blog/thumbs/math-question-classification-lms.jpg
+  width: 753
+  height: 760
 ---
 
 This post introduces our paper, **Classification of mathematical test questions using machine learning on datasets of learning management system questions**, published in *PLOS ONE*.

@@ -6,6 +6,11 @@ description: >
   reranks every candidate against the original query to curb query drift.
 venue: "ACM TKDD (under revision)"
 paper_year: 2026
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/grems-global-reranking-multiple-search.jpg
+  width: 760
+  height: 287
 ---
 
 This post introduces our paper, **Global Reranking With Multiple Search on Retrieval Augmented Large Language Models**, currently under revision at *ACM Transactions on Knowledge Discovery from Data (TKDD)*.

@@ -6,6 +6,11 @@ description: >
   outbreak statistics with news, social media and search data for nine infectious diseases.
 venue: "Journal of Biomedical Informatics 2022"
 paper_year: 2022
+topic: applied
+thumb:
+  path: /assets/img/blog/thumbs/infectious-disease-similarity-forecasting.jpg
+  width: 760
+  height: 647
 ---
 
 This post introduces our paper, **Deep similarity analysis and forecasting of actual outbreak of major infectious diseases using Internet-Sourced data**, published in the *Journal of Biomedical Informatics*.

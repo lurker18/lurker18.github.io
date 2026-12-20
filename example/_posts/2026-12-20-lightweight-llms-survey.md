@@ -6,6 +6,11 @@ description: >
   five-family taxonomy and a controlled comparison on two LLaMA models.
 venue: "IEEE Computational Intelligence Magazine (under revision)"
 paper_year: 2026
+topic: efficient
+thumb:
+  path: /assets/img/blog/thumbs/lightweight-llms-survey.jpg
+  width: 760
+  height: 713
 ---
 
 This post introduces our survey, **A Survey on Lightweight Large Language Models: From Model and Memory Compression to Efficient Adaptation and Fast Inference**, currently under revision at *IEEE Computational Intelligence Magazine*.

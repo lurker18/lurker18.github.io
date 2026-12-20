@@ -1,5 +1,5 @@
 ---
-# Posts grouped under one heading per year, newest first (see `_layouts/list-by-year.html`).
+# A visual list of paper introductions grouped by year (see `_layouts/list-by-year.html`).
 layout: list-by-year
 
 # The title of the page.
@@ -10,12 +10,30 @@ slug: Blogs
 
 # A short (~150 characters) description of this page.
 description: >
-  Paper introductions and research notes on NLP and large language models,
-  organized by year from 2022 to the present.
+  Introductions to my papers, grouped by year. Filter by topic, or pick a year in the chart.
 
-# First year shown on the page. The last year is always the current year,
-# so a new heading appears automatically when the site is rebuilt in a new year.
+# First year shown on the page. The last year is the current year or the latest
+# `paper_year` of a post, whichever is later.
 start_year: 2022
+
+# What one entry is called in the counts.
+item_singular: paper
+item_plural: papers
+
+# Topic filters. A post joins a topic with `topic: <id>` in its front matter.
+topics:
+  - id: nlp
+    name: Natural Language Processing
+    color: "#4fb1ba"
+  - id: efficient
+    name: Efficient AI
+    color: "#e0a030"
+  - id: multimodal
+    name: Multimodal AI
+    color: "#a78bfa"
+  - id: applied
+    name: Applied ML
+    color: "#5a8dee"
 
 # Exclude this example category from the sitemap.
 # DON'T USE THIS SETTING IN YOUR CATEGORIES!

@@ -6,6 +6,11 @@ description: >
   by the client runtime repairs them. Our WSDM 2027 Findings paper.
 venue: "ACM WSDM 2027 Findings"
 paper_year: 2027
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/nothing-crashed-argument-language-contracts.jpg
+  width: 760
+  height: 598
 ---
 
 This post introduces our paper, **Nothing Crashed: Enforcing Argument Language Contracts in Multilingual Web Agents**, accepted at *ACM WSDM 2027 Findings* (to appear).

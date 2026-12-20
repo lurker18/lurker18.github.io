@@ -6,6 +6,11 @@ description: >
   studies on compressing and efficiently tuning large language models.
 venue: "ACM Computing Surveys 2025"
 paper_year: 2025
+topic: efficient
+thumb:
+  path: /assets/img/blog/thumbs/efficient-compressing-tuning-llms-survey.jpg
+  width: 760
+  height: 547
 ---
 
 This post introduces our survey, **Efficient Compressing and Tuning Methods for Large Language Models: A Systematic Literature Review**, published in *ACM Computing Surveys*.

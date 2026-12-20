@@ -6,6 +6,11 @@ description: >
   the high-curvature points of dental scans before 3D tooth segmentation.
 venue: "IEEE Access 2025"
 paper_year: 2025
+topic: multimodal
+thumb:
+  path: /assets/img/blog/thumbs/curvature-fps-3d-tooth-segmentation.jpg
+  width: 760
+  height: 616
 ---
 
 This post introduces our paper, **Enhancing 3D Tooth Segmentation Using Curvature-FPS Point Cloud Downsampling**, published in *IEEE Access*.

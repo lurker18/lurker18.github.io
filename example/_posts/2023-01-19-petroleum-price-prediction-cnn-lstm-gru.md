@@ -6,6 +6,11 @@ description: >
   CNN-LSTM and CNN-GRU models to forecast South Korean petrol prices up to 10 days ahead.
 venue: "Mathematics 2023"
 paper_year: 2023
+topic: applied
+thumb:
+  path: /assets/img/blog/thumbs/petroleum-price-prediction-cnn-lstm-gru.jpg
+  width: 760
+  height: 296
 ---
 
 This post introduces our paper, **Petroleum Price Prediction with CNN-LSTM and CNN-GRU Using Skip-Connection**, published in *Mathematics* (MDPI) in 2023.

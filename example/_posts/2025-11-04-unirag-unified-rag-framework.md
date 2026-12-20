@@ -6,6 +6,11 @@ description: >
   decomposition, break-down reasoning and iterative query rewriting in one training-free RAG pipeline.
 venue: "Findings of EMNLP 2025"
 paper_year: 2025
+topic: nlp
+thumb:
+  path: /assets/img/blog/thumbs/unirag-unified-rag-framework.jpg
+  width: 760
+  height: 328
 ---
 
 This post introduces our paper, **UniRAG: A Unified RAG Framework for Knowledge-Intensive Queries with Decomposition, Break-Down Reasoning, and Iterative Rewriting**, published in *Findings of EMNLP 2025*.
