@@ -8,7 +8,8 @@ author1:
   # Used at the bottom of each page and at the top of the `about` layout
   # Markdown enabled, can use multiple paragraphs (enabled by `|`)
   about:             |
-    Gun Il Kim is a Ph.D. student at the Graduate School of Information, Yonsei University, in Seoul, South Korea ([ANDLab](https://andlab.yonsei.ac.kr/)).
+    Gun Il Kim completes his Ph.D. at the Graduate School of Information, Yonsei University, in Seoul, South Korea ([ANDLab](https://andlab.yonsei.ac.kr/)), in February 2027.
+    His thesis is *Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence*.
     He holds an M.S. in Business Big Data Analysis and a B.S. in Business Administration and Economics (double major), both from Yonsei University.
     His research interests are natural language processing, efficient AI and multimodal AI. [More about me](/about/).
 

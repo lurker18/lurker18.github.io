@@ -2,8 +2,8 @@
 layout: plain
 title: About Me
 description: >
-  Gun Il Kim is a Ph.D. student at the Graduate School of Information, Yonsei University,
-  working on natural language processing, efficient AI and multimodal AI.
+  Gun Il Kim completes his Ph.D. at the Graduate School of Information, Yonsei University,
+  in February 2027, working on natural language processing, efficient AI and multimodal AI.
 hide_description: true
 ---
 
@@ -15,7 +15,7 @@ hide_description: true
 </svg>
 <img class="am-hero__photo" src="/assets/img/profile/Kim%20Gun%20Il_M.jpg" alt="Portrait of Gun Il Kim" width="136" height="136">
 <div class="am-hero__text">
-<p class="am-eyebrow">Ph.D. Student &middot; Yonsei University</p>
+<p class="am-eyebrow">Ph.D. &middot; Yonsei University</p>
 <p class="am-hero__name">Gun Il Kim</p>
 <p class="am-hero__lead">I work on natural language processing, efficient AI and multimodal AI at the Graduate School of Information, Yonsei University, in Seoul.</p>
 <div class="am-actions">
@@ -35,8 +35,9 @@ hide_description: true
 <span class="am-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
 <div class="am-now__body">
 <p class="am-live">Currently</p>
-<p class="am-now__role">Ph.D. Student</p>
+<p class="am-now__role">Ph.D. <span class="am-tag">Graduating February 2027</span></p>
 <p class="am-now__meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>Graduate School of Information, Yonsei University</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Seoul, South Korea</span></p>
+<div class="am-thesis"><p class="am-thesis__label">Ph.D. Thesis</p><p class="am-thesis__title">Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence</p></div>
 </div>
 <a class="am-link no-mark-external" href="https://andlab.yonsei.ac.kr/">ANDLab<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
 </div>
@@ -68,7 +69,7 @@ hide_description: true
 <p class="am-eyebrow">Background</p>
 <h2 id="education">Education</h2>
 <ol class="am-timeline">
-<li class="am-card is-now"><div class="am-degree"><strong>Ph.D. Student</strong><span class="am-when">2021 &ndash; PRESENT</span></div><p>Graduate School of Information, Yonsei University, South Korea</p></li>
+<li class="am-card is-now"><div class="am-degree"><strong>Ph.D.</strong><span class="am-when">2021 &ndash; FEB 2027 (EXPECTED)</span></div><p>Graduate School of Information, Yonsei University, South Korea</p><p class="am-thesis-line">Thesis: <em>Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence</em></p></li>
 <li class="am-card"><div class="am-degree"><strong>M.S., Business Big Data Analysis</strong><span class="am-when">2021</span></div><p>Yonsei University, South Korea</p></li>
 <li class="am-card"><div class="am-degree"><strong>B.S., Business Administration &amp; Economics (Double Major)</strong><span class="am-when">2018</span></div><p>Yonsei University, South Korea</p></li>
 </ol>
