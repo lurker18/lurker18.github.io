@@ -1,177 +1,132 @@
 ---
-layout: about
-image: /assets/img/blog/hydejack-9.jpg
+layout: plain
+title: About Me
 description: >
-  A boutique Jekyll theme for hackers, nerds, and academics,
-  with a focus on personal sites that are meant to impress.
+  Gun Il Kim is a Ph.D. student at the Graduate School of Information, Yonsei University,
+  working on natural language processing, efficient AI and multimodal AI.
 hide_description: true
-redirect_from:
-  - /download/
 ---
 
-# About
+<div class="am">
+<section class="am-hero">
+<svg class="am-hero__net" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<line x1="40" y1="60" x2="120" y2="30"/><line x1="40" y1="60" x2="110" y2="120"/><line x1="120" y1="30" x2="200" y2="70"/><line x1="110" y1="120" x2="200" y2="70"/><line x1="110" y1="120" x2="180" y2="180"/><line x1="200" y1="70" x2="280" y2="40"/><line x1="200" y1="70" x2="270" y2="130"/><line x1="180" y1="180" x2="270" y2="130"/><line x1="180" y1="180" x2="250" y2="215"/><line x1="280" y1="40" x2="360" y2="80"/><line x1="270" y1="130" x2="360" y2="80"/><line x1="270" y1="130" x2="350" y2="180"/><line x1="250" y1="215" x2="350" y2="180"/><line x1="40" y1="60" x2="20" y2="150"/><line x1="20" y1="150" x2="110" y2="120"/><line x1="20" y1="150" x2="90" y2="210"/><line x1="90" y1="210" x2="180" y2="180"/>
+<circle cx="40" cy="60" r="3"/><circle cx="120" cy="30" r="2.5"/><circle cx="110" cy="120" r="3.5"/><circle cx="200" cy="70" r="4"/><circle cx="180" cy="180" r="3"/><circle cx="280" cy="40" r="3"/><circle cx="270" cy="130" r="4"/><circle cx="250" cy="215" r="2.5"/><circle cx="360" cy="80" r="3.5"/><circle cx="350" cy="180" r="3"/><circle cx="20" cy="150" r="2.5"/><circle cx="90" cy="210" r="3"/>
+</svg>
+<img class="am-hero__photo" src="/assets/img/profile/Kim%20Gun%20Il_M.jpg" alt="Portrait of Gun Il Kim" width="136" height="136">
+<div class="am-hero__text">
+<p class="am-eyebrow">Ph.D. Student &middot; Yonsei University</p>
+<p class="am-hero__name">Gun Il Kim</p>
+<p class="am-hero__lead">I work on natural language processing, efficient AI and multimodal AI at the Graduate School of Information, Yonsei University, in Seoul.</p>
+<div class="am-actions">
+<a class="am-btn am-btn--solid no-mark-external" href="mailto:kim_gunil_94@yonsei.ac.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+<a class="am-btn no-mark-external" href="https://github.com/lurker18"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+<a class="am-btn no-mark-external" href="https://www.youtube.com/channel/UCZv9ZeJVL7tYUp41fnjRbeA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+<a class="am-btn" href="/example/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>Read my papers</a>
+</div>
+</div>
+</section>
 
-<!--author-->
+<section class="am-section">
+<p class="am-eyebrow">Now</p>
+<h2 id="current-position">Current Position</h2>
+<div class="am-card am-now">
+<span class="am-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
+<div class="am-now__body">
+<p class="am-live">Currently</p>
+<p class="am-now__role">Ph.D. Student</p>
+<p class="am-now__meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>Graduate School of Information, Yonsei University</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Seoul, South Korea</span></p>
+</div>
+<a class="am-link no-mark-external" href="https://andlab.yonsei.ac.kr/">ANDLab<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+</div>
+</section>
 
-## Hydejack
+<section class="am-section">
+<p class="am-eyebrow">Focus</p>
+<h2 id="research-interests">Research Interests</h2>
+<div class="am-grid">
+<div class="am-card am-focus" data-n="01">
+<span class="am-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg></span>
+<h3>Natural Language Processing</h3>
+<p>Retrieval-augmented generation and reasoning with large language models.</p>
+</div>
+<div class="am-card am-focus" data-n="02">
+<span class="am-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span>
+<h3>Efficient AI</h3>
+<p>Compressing and tuning large models so they need less memory and compute.</p>
+</div>
+<div class="am-card am-focus" data-n="03">
+<span class="am-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/></svg></span>
+<h3>Multimodal AI</h3>
+<p>Models that combine language with speech, images and 3D data.</p>
+</div>
+</div>
+</section>
 
-A boutique Jekyll theme for hackers, nerds, and academics.  
-{:.lead}
+<section class="am-section">
+<p class="am-eyebrow">Background</p>
+<h2 id="education">Education</h2>
+<ol class="am-timeline">
+<li class="am-card is-now"><div class="am-degree"><strong>Ph.D. Student</strong><span class="am-when">2021 &ndash; PRESENT</span></div><p>Graduate School of Information, Yonsei University, South Korea</p></li>
+<li class="am-card"><div class="am-degree"><strong>M.S., Business Big Data Analysis</strong><span class="am-when">2021</span></div><p>Yonsei University, South Korea</p></li>
+<li class="am-card"><div class="am-degree"><strong>B.S., Business Administration &amp; Economics (Double Major)</strong><span class="am-when">2018</span></div><p>Yonsei University, South Korea</p></li>
+</ol>
+</section>
 
-1. this list will be replaced by the toc
-{:toc .large-only}
+<section class="am-section">
+<p class="am-eyebrow">Toolkit</p>
+<h2 id="programming-and-os">Programming &amp; OS</h2>
+<div class="am-stack">
+<div class="am-card am-stack__group">
+<p class="am-stack__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>Deep learning &amp; languages</p>
+<div class="am-chips"><span class="am-chip" style="--c:#EE4C2C">PyTorch</span><span class="am-chip" style="--c:#FF6F00">TensorFlow</span><span class="am-chip" style="--c:#00599C">C++</span></div>
+</div>
+<div class="am-card am-stack__group">
+<p class="am-stack__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zM7 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>Containers</p>
+<div class="am-chips"><span class="am-chip" style="--c:#0DB7ED">Docker</span><span class="am-chip" style="--c:#326CE5">Kubernetes</span></div>
+</div>
+<div class="am-card am-stack__group">
+<p class="am-stack__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm6 14c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36v2.81zM12 9C8.13 9 6 7.5 6 7s2.13-2 6-2 6 1.5 6 2-2.13 2-6 2z"/></svg>Database</p>
+<div class="am-chips"><span class="am-chip" style="--c:#F80000">Oracle</span></div>
+</div>
+<div class="am-card am-stack__group">
+<p class="am-stack__title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>Operating systems</p>
+<div class="am-chips"><span class="am-chip" style="--c:#E95420">Ubuntu</span><span class="am-chip" style="--c:#0078D6">Windows</span></div>
+</div>
+</div>
+</section>
 
-![Screenshot](assets/img/blog/hydejack-9.jpg){:.lead width="1920" height="1080" loading="lazy"}
+<section class="am-section">
+<p class="am-eyebrow">Languages</p>
+<h2 id="certificates">Certificates</h2>
+<div class="am-certs">
+<div class="am-card am-cert">
+<div class="am-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" style="--p:.9"/></svg><div class="am-ring__num"><b>108</b><small>of 120</small></div></div>
+<p class="am-cert__name">TOEFL</p><p class="am-cert__lang">English</p>
+</div>
+<div class="am-card am-cert">
+<div class="am-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" style="--p:.99"/></svg><div class="am-ring__num"><b>980</b><small>of 990</small></div></div>
+<p class="am-cert__name">TOEIC</p><p class="am-cert__lang">English</p>
+</div>
+<div class="am-card am-cert">
+<div class="am-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ts" cx="50" cy="50" r="42"/><circle class="s" cx="50" cy="50" r="42"/></svg><div class="am-ring__num"><b>N2</b><small>N5 to N1</small></div></div>
+<p class="am-cert__name">JLPT</p><p class="am-cert__lang">Japanese</p>
+</div>
+<div class="am-card am-cert">
+<div class="am-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" style="--p:.707"/></svg><div class="am-ring__num"><b>700</b><small>of 990</small></div></div>
+<p class="am-cert__name">JPT</p><p class="am-cert__lang">Japanese</p>
+</div>
+</div>
+</section>
 
-Hydejack's cover page on a variety of screen sizes.
-{:.figcaption}
-
-
-**Hydejack** is a boutique Jekyll theme for hackers, nerds, and academics, with a focus on personal sites that are meant to impress. 
-
-It includes a blog that is suitable for both prose and technical documentation, a portfolio to showcase your projects, and a resume template that looks amazing on the web and in print.
-
-> Your complete presence on the web — A [blog], [portfolio], and [resume].
-{:.lead}
-
-
-## A Personal Site That Won't Disappear
-
-**Hydejack** is 100% built on Open Source software, and is Open Source itself, save for parts of the PRO version. The PRO version is a one-time payment that gives you the right to use it forever.
-
-Hydejack is all static sites. _HTML_. All you need is a web server --- any web server --- to have a professional web presence that lasts a lifetime.
-
-## Download
-
-{% include table.md %}
-
-
-## A Free Blogging Theme
-**Hydejack** started out as a free blogging theme for Jekyll — and continues to be so.
-
-<!--posts-->
-
-
-## An Impressive Portfolio
-A portfolio that's guaranteed to be impressive — no matter what you put into it.
-
-<!--projects-->
-
-
-## A Printable Resume
-Get a resume that's consistent across the board — whether it's on the web, mobile, print, or [PDF](assets/Resume.pdf).
-
-[![Resume PDF](assets/img/blog/resume.png){:.lead width="884" height="632" loading="lazy"}][resume]{:.no-hover.no-mark}
-
-Front and center page of a print resume generated by Hydejack.
-{:.figcaption}
-
-
-## Just Markdown
-Write all content with Markdown. __Hydejack__ gives you [additional CSS classes](docs/writing.md) to stylize your content, without losing compatibility with other Jekyll themes.
-
-
-## Just Markup
-**Hydejack** boasts a plethora of modern JavaScript, but make no mistake: It's still a _plain old web page_ at its core. It works without JavaScript and you can even view it in a text-based browser like `w3m`:
-
-![w3m Screenshot](assets/img/blog/w3m.png){:.tail width="1920" height="1260" loading="lazy"}
-
-The Hydejack blog, as seen by the text browser `w3m`.
-{:.figcaption}
-
-
-## Syntax Highlighting
-**Hydejack** features syntax highlighting, powered by [Rouge].
-
-```html
-<!-- file: `_includes/my-body.html` -->
-<script type="module">
-  document.querySelector("hy-push-state").addEventListener("hy-push-state-load", () => {
-    const supportsCodeHighlights = false; // TBD!!
-  });
-</script>
-```
-
-Code blocks can have a filename and a caption.
-{:.figcaption}
-
-
-## Beautiful Math
-They say math is beautiful — and with **Hydejack**'s [math support][math] it's guaranteed to also look beautiful:
-
-$$
-\begin{aligned}
-  \phi(x,y) &= \phi \left(\sum_{i=1}^n x_ie_i, \sum_{j=1}^n y_je_j \right) \\[2em]
-            &= \sum_{i=1}^n \sum_{j=1}^n x_i y_j \phi(e_i, e_j)            \\[2em]
-            &= (x_1, \ldots, x_n)
-               \left(\begin{array}{ccc}
-                 \phi(e_1, e_1)  & \cdots & \phi(e_1, e_n) \\
-                 \vdots          & \ddots & \vdots         \\
-                 \phi(e_n, e_1)  & \cdots & \phi(e_n, e_n)
-               \end{array}\right)
-               \left(\begin{array}{c}
-                 y_1    \\
-                 \vdots \\
-                 y_n
-               \end{array}\right)
-\end{aligned}
-$$
-
-Hydejack uses KaTeX to efficiently render math.
-{:.figcaption}
-
-
-## Build an Audience
-The PRO version has built-in support for customizable [Tinyletter] newsletter subscription boxes.
-
-If you are using a different service like MailChimp, you can build a custom newsletter subscription box using [Custom Forms][forms].
-
-
-## Features
-
-{% include features.md %}
-
-
-## Comparison
-
-{% include table.md %}
-
-
-## Get It Now
-
-Use the the form below to purchase Hydejack PRO:
-
-<div class="gumroad-product-embed" data-gumroad-product-id="nuOluY"><a href="https://gumroad.com/l/nuOluY">Loading…</a></div>
-
-
-[blog]: /
-[portfolio]: https://hydejack.com/examples/
-[resume]: https://hydejack.com/resume/
-[download]: https://hydejack.com/download/
-[welcome]: https://hydejack.com/
-[forms]: https://hydejack.com/forms-by-example/
-
-[features]: #features
-[news]: #build-an-audience
-[syntax]: syntax-highlighting
-[latex]: #beautiful-math
-[dark]: https://hydejack.com/blog/hydejack/2018-09-01-introducing-dark-mode/
-[search]: https://hydejack.com/#_search-input
-[grid]: https://hydejack.com/blog/hydejack/
-
-[lic]: LICENSE.md
-[pro]: licenses/PRO.md
-[docs]: docs/README.md
-[ofln]: docs/advanced.md#enabling-offline-support
-[math]: docs/writing.md#adding-math
-
-[kit]: https://github.com/hydecorp/hydejack-starter-kit/releases
-[src]: https://github.com/hydecorp/hydejack
-[gem]: https://rubygems.org/gems/jekyll-theme-hydejack
-[buy]: https://gum.co/nuOluY
-
-[gpss]: https://developers.google.com/speed/pagespeed/insights/?url=https%3A%2F%2Fhydejack.com%2Fdocs%2F
-[rouge]: http://rouge.jneen.net
-[katex]: https://khan.github.io/KaTeX/
-[mathjax]: https://www.mathjax.org/
-[tinyletter]: https://tinyletter.com/
+<section class="am-contact">
+<div>
+<p class="am-contact__title">Get in touch</p>
+<p class="am-contact__mail">kim_gunil_94@yonsei.ac.kr</p>
+</div>
+<div class="am-actions">
+<a class="am-btn am-btn--solid no-mark-external" href="mailto:kim_gunil_94@yonsei.ac.kr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Send an email</a>
+<a class="am-btn" href="/example/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>Paper introductions</a>
+</div>
+</section>
+</div>
