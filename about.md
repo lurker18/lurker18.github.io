@@ -69,9 +69,9 @@ hide_description: true
 <p class="am-eyebrow">Background</p>
 <h2 id="education">Education</h2>
 <ol class="am-timeline">
-<li class="am-card is-now"><div class="am-degree"><strong>Ph.D., Business AI Big Data Analysis</strong><span class="am-when">2021 &ndash; FEB 2027 (EXPECTED)</span></div><p>Graduate School of Information, Yonsei University, South Korea</p><p class="am-thesis-line">Thesis: <em>Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence</em></p></li>
-<li class="am-card"><div class="am-degree"><strong>M.S., Business Big Data Analysis</strong><span class="am-when">2021</span></div><p>Yonsei University, South Korea</p><p class="am-thesis-line">Thesis: <a href="https://dcollection.yonsei.ac.kr/srch/srchDetail/000000530029"><em>The Effects of Paid-OTT Service’s Quality Characteristics on Continuous Use Intention: Mediation Effect of Brand Trust and User’s Satisfaction</em></a></p></li>
-<li class="am-card"><div class="am-degree"><strong>B.S., Business Administration &amp; Economics (Double Major)</strong><span class="am-when">2018</span></div><p>Yonsei University, South Korea</p></li>
+<li class="am-card is-now"><div class="am-degree"><strong>Ph.D., Business AI Big Data Analysis</strong><span class="am-when">AUG 2021 &ndash; FEB 2027</span></div><p>Graduate School of Information, Yonsei University, South Korea</p><p class="am-thesis-line">Thesis: <em>Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence</em></p></li>
+<li class="am-card"><div class="am-degree"><strong>M.S., Business Big Data Analysis</strong><span class="am-when">MAR 2019 &ndash; FEB 2021</span></div><p>Graduate School of Information, Yonsei University, South Korea</p><p class="am-thesis-line">Thesis: <a href="https://dcollection.yonsei.ac.kr/srch/srchDetail/000000530029"><em>The Effects of Paid-OTT Service’s Quality Characteristics on Continuous Use Intention: Mediation Effect of Brand Trust and User’s Satisfaction</em></a></p></li>
+<li class="am-card"><div class="am-degree"><strong>B.S., Business Administration &amp; Economics (Double Major)</strong><span class="am-when">MAR 2013 &ndash; FEB 2018</span></div><p>Yonsei University, South Korea</p></li>
 </ol>
 </section>
 
