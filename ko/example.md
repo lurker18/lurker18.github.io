@@ -6,7 +6,7 @@ permalink: /ko/example/
 description: >
   제 논문을 연도별로 소개합니다. 주제별로 골라 보거나, 차트에서 연도를 선택할 수 있습니다.
 
-start_year: 2022
+start_year: 2021
 
 # Korean posts live in the `posts_ko` collection (`_posts_ko/`).
 source: posts_ko
@@ -42,4 +42,7 @@ topics:
   - id: applied
     name: 응용 ML
     color: "#5a8dee"
+  - id: is
+    name: 정보시스템
+    color: "#e5737b"
 ---
