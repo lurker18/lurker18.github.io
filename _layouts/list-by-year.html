@@ -20,6 +20,12 @@
 #   category / tag            # only list posts from this category or tag (default: all posts)
 #   item_singular / item_plural   # e.g. paper / papers (default: post / posts)
 #   topics:                   # filter chips: list of { id, name, color }
+#   source: posts_ko          # list the documents of this collection instead of posts
+#   strings:                  # wording overrides for another language (see the assigns below);
+#                             # year_count and bar_title take %n (count) and %y (year)
+#
+# A document with `stub: true` and `stub_url` is listed, but its card links to `stub_url`
+# (used for papers whose translation is not written yet).
 #   empty_text                # text under a year without posts
 layout: page
 ---
@@ -27,12 +33,27 @@ layout: page
 {{ content }}
 
 {% assign posts = site.categories[page.category] | default:site.tags[page.tag] | default:site.posts %}
+{% if page.source %}{% assign posts = site[page.source] | sort:"date" | reverse %}{% endif %}
+{% assign L = page.strings %}
+{% assign s_published = L.published | default:"published" %}
+{% assign s_soon      = L.to_appear | default:"to appear" %}
+{% assign s_review    = L.in_review | default:"preprint or in review" %}
+{% assign s_all       = L.all | default:"All" %}
+{% assign s_filter    = L.filter | default:"Filter by topic" %}
+{% assign s_pill_review   = L.pill_review | default:"Under review" %}
+{% assign s_pill_preprint = L.pill_preprint | default:"Preprint" %}
+{% assign s_pill_soon     = L.pill_soon | default:"To appear" %}
+{% assign s_pill_stub     = L.pill_stub | default:"English" %}
+{% assign s_video     = L.video | default:"Talk video" %}
+{% assign s_date      = L.date_format | default:"%b %Y" %}
 {% assign this_year  = site.time | date:"%Y" | plus:0 %}
 {% assign start_year = page.start_year | default:2021 | plus:0 %}
 {% assign end_year   = page.end_year | default:this_year | plus:0 %}
 {% assign empty_text = page.empty_text | default:"No posts yet." %}
 {% assign one  = page.item_singular | default:"post" %}
 {% assign many = page.item_plural | default:"posts" %}
+{% capture s_per_year %}{{ many | capitalize }} per year{% endcapture %}
+{% if L.per_year %}{% assign s_per_year = L.per_year %}{% endif %}
 {% assign topics = page.topics %}
 
 {% unless page.end_year %}
@@ -70,28 +91,28 @@ layout: page
   <section class="pb-summary">
     <div class="pb-stats">
       <div class="pb-stat pb-stat--main"><b>{{ total }}</b><span>{{ many }}</span></div>
-      <div class="pb-stat"><b>{{ n_out }}</b><span>published</span></div>
-      <div class="pb-stat"><b>{{ n_soon }}</b><span>to appear</span></div>
-      <div class="pb-stat"><b>{{ n_review }}</b><span>preprint or in review</span></div>
+      <div class="pb-stat"><b>{{ n_out }}</b><span>{{ s_published }}</span></div>
+      <div class="pb-stat"><b>{{ n_soon }}</b><span>{{ s_soon }}</span></div>
+      <div class="pb-stat"><b>{{ n_review }}</b><span>{{ s_review }}</span></div>
     </div>
     <div class="pb-chartwrap">
-      <p class="pb-eyebrow">{{ many | capitalize }} per year</p>
-      <nav class="pb-chart" aria-label="{{ many | capitalize }} per year">
+      <p class="pb-eyebrow">{{ s_per_year }}</p>
+      <nav class="pb-chart" aria-label="{{ s_per_year }}">
         {% for year in (start_year..end_year) %}
           {% assign n = 0 %}
           {% for post in posts %}
             {% if post.paper_year %}{% assign py = post.paper_year | plus:0 %}{% else %}{% assign py = post.date | date:"%Y" | plus:0 %}{% endif %}
             {% if py == year %}{% assign n = n | plus:1 %}{% endif %}
           {% endfor %}
-          <a class="pb-bar no-push-state no-mark-external" href="#y-{{ year }}" style="--n:{{ n }};--max:{{ max_n }}" title="{{ n }} in {{ year }}"><span class="pb-bar__n">{{ n }}</span><span class="pb-bar__col"></span><span class="pb-bar__y">{{ year }}</span></a>
+          <a class="pb-bar no-push-state no-mark-external" href="#y-{{ year }}" style="--n:{{ n }};--max:{{ max_n }}" title="{% if L.bar_title %}{{ L.bar_title | replace:"%n", n | replace:"%y", year }}{% else %}{{ n }} in {{ year }}{% endif %}"><span class="pb-bar__n">{{ n }}</span><span class="pb-bar__col"></span><span class="pb-bar__y">{{ year }}</span></a>
         {% endfor %}
       </nav>
     </div>
   </section>
 
   {% if topics %}
-  <div class="pb-filter" role="group" aria-label="Filter by topic">
-    <label for="pb-f-all">All <span>{{ total }}</span></label>
+  <div class="pb-filter" role="group" aria-label="{{ s_filter }}">
+    <label for="pb-f-all">{{ s_all }} <span>{{ total }}</span></label>
     {% for t in topics %}
       {% assign tn = posts | where:"topic", t.id | size %}
       <label for="pb-f-{{ t.id }}" style="--tc:{{ t.color | default:'currentColor' }}"><i></i>{{ t.name }} <span>{{ tn }}</span></label>
@@ -135,14 +156,16 @@ layout: page
             <div class="pb-card__body">
               <p class="pb-card__meta">
                 {% if venue %}<span class="pb-venue">{{ venue }}</span>{% endif %}
-                {% if status == "review" %}<span class="pb-pill pb-pill--review">Under review</span>{% elsif status == "preprint" %}<span class="pb-pill pb-pill--review">Preprint</span>{% elsif status == "soon" %}<span class="pb-pill pb-pill--soon">To appear</span>{% endif %}
+                {% if status == "review" %}<span class="pb-pill pb-pill--review">{{ s_pill_review }}</span>{% elsif status == "preprint" %}<span class="pb-pill pb-pill--review">{{ s_pill_preprint }}</span>{% elsif status == "soon" %}<span class="pb-pill pb-pill--soon">{{ s_pill_soon }}</span>{% endif %}
+                {% if post.stub %}<span class="pb-pill pb-pill--stub">{{ s_pill_stub }}</span>{% endif %}
               </p>
-              <h3 class="pb-card__title"><a href="{{ post.url | relative_url }}">{{ title }}</a></h3>
+              {% assign href = post.url %}{% if post.stub and post.stub_url %}{% assign href = post.stub_url %}{% endif %}
+              <h3 class="pb-card__title"><a href="{{ href | relative_url }}"{% if post.stub %} class="no-push-state no-mark-external"{% endif %}>{{ title }}</a></h3>
               {% if post.description %}<p class="pb-card__desc">{{ post.description | strip }}</p>{% endif %}
               <p class="pb-card__foot">
                 {% if topic %}<span class="pb-topic" style="--tc:{{ topic.color | default:'currentColor' }}"><i></i>{{ topic.name }}</span>{% endif %}
-                {% if status == "out" %}{% assign shown = post.paper_date | default:post.date %}<time datetime="{{ shown | date_to_xmlschema }}">{{ shown | date:"%b %Y" }}</time>{% endif %}
-                {% if post.content contains "youtube-nocookie.com/embed" %}<span class="pb-video">Talk video</span>{% endif %}
+                {% if status == "out" %}{% assign shown = post.paper_date | default:post.date %}<time datetime="{{ shown | date_to_xmlschema }}">{{ shown | date:s_date }}</time>{% endif %}
+                {% if post.content contains "youtube-nocookie.com/embed" %}<span class="pb-video">{{ s_video }}</span>{% endif %}
               </p>
             </div>
           </article>
@@ -150,7 +173,7 @@ layout: page
       {% endfor %}
     {% endcapture %}
     <section class="pb-year">
-      <h2 id="y-{{ year }}" class="pb-year__h"><span>{{ year }}</span><small>{{ n }} {% if n == 1 %}{{ one }}{% else %}{{ many }}{% endif %}</small></h2>
+      <h2 id="y-{{ year }}" class="pb-year__h"><span>{{ year }}</span><small>{% if L.year_count %}{{ L.year_count | replace:"%n", n }}{% else %}{{ n }} {% if n == 1 %}{{ one }}{% else %}{{ many }}{% endif %}{% endif %}</small></h2>
       {% if n > 0 %}
         <div class="pb-cards">{{ cards }}</div>
       {% else %}

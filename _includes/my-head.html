@@ -1,0 +1,30 @@
+{% comment %} Language support: which pages exist in Korean, alternate-language links, remembered choice. {% endcomment %}
+{% assign ko_urls = "" | split:"" %}
+{% for p in site.pages %}{% if p.lang == 'ko' %}{% assign ko_urls = ko_urls | push:p.url %}{% endif %}{% endfor %}
+{% for d in site.posts_ko %}{% unless d.stub %}{% assign ko_urls = ko_urls | push:d.url %}{% endunless %}{% endfor %}
+{% if page.lang == 'ko' %}
+  {% assign twin = page.url | remove_first:'/ko' %}
+  {% unless page.stub %}
+  <link rel="alternate" hreflang="en" href="{{ twin | absolute_url }}">
+  <link rel="alternate" hreflang="ko" href="{{ page.url | absolute_url }}">
+  {% endunless %}
+{% else %}
+  {% assign twin = page.url | prepend:'/ko' %}
+  {% if ko_urls contains twin %}
+  <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="ko" href="{{ twin | absolute_url }}">
+  {% endif %}
+{% endif %}
+<script>
+  window.__i18n = { ko: {{ ko_urls | jsonify }}, koHome: {{ site.ko.home_url | default:'/' | jsonify }} };
+  /* A visitor who chose Korean before, arriving from outside on an English page that has a Korean version, is sent to it. */
+  (function () {
+    try {
+      var p = location.pathname, twin = "/ko" + p;
+      if (localStorage.getItem("lang") !== "ko" || p.indexOf("/ko/") === 0) return;
+      if (window.__i18n.ko.indexOf(twin) < 0) return;
+      if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
+      location.replace(twin + location.hash);
+    } catch (e) {}
+  })();
+</script>

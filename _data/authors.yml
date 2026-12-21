@@ -63,17 +63,22 @@ author1:
     # download:        <url>
     # keybase          <username>
 
-# Another author (optional)
-author2:
-  name:              <firtname> <lastname>
-  email:             <mail@domain.tld>
+
+# Korean version of the bio above, used on pages with `author: gunil_ko` (all Korean pages).
+gunil_ko:
+  name:              김건일
+  email:             kim_gunil_94@yonsei.ac.kr
+  about_heading:     소개
   about:             |
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-
-    Open `_data/authors.yml` to edit this text.
-
-  picture:           https://placehold.it/128x128
-  twitter:           <username>
-  github:            <username>
+    김건일은 2027년 2월 연세대학교 정보대학원([ANDLab](https://andlab.yonsei.ac.kr/))에서 비즈니스 AI 빅데이터 분석 전공으로 박사 학위를 받을 예정입니다.
+    박사 학위 논문은 *Evidence is All You Need: Training Language Models to Verify, Repair, and Abstain on Claims Against Evidence*입니다.
+    연세대학교에서 비즈니스 빅데이터 분석 석사 학위와 경영학·경제학(복수전공) 학사 학위를 받았습니다.
+    연구 관심 분야는 자연어 처리, 효율적 AI, 멀티모달 AI입니다. [더 알아보기](/ko/about/).
+  picture:
+    path:            /assets/img/profile/Kim Gun Il_M.jpg
+  social:
+    scholar:         "https://scholar.google.com/citations?user=dcGPrOIAAAAJ&hl=en"
+    github:          lurker18
+    huggingface:     "https://huggingface.co/lurker18"
+    email:           kim_gunil_94@yonsei.ac.kr
+    youtube:         UCZv9ZeJVL7tYUp41fnjRbeA

@@ -1,0 +1,27 @@
+{% comment %}
+  Local copy of Hydejack v9.2.1 `_includes/body/menu.html`.
+  Only change: the language switch at the right end of the bar. Its link is the home of the
+  other language; the script in `my-body.html` points it at the same page in that language.
+{% endcomment %}
+<div id="_navbar" class="navbar fixed-top">
+  <div class="content">
+    <span class="sr-only">{{ site.data.strings.jump_to | default:"Jump to" }}{{ site.data.strings.colon | default:":" }}</span>
+    <div class="nav-btn-bar">
+      <a id="_menu" class="nav-btn no-hover" href="#_drawer--opened">
+        <span class="sr-only">{{ site.data.strings.navigation | default:"Navigation" }}</span>
+        <span class="icon-menu"></span>
+      </a>
+      <div class="nav-span"></div>
+      {% if include.lang == 'ko' %}
+        <a id="_lang" class="lang-toggle no-hover no-push-state no-mark-external" href="{{ '/' | relative_url }}" hreflang="en" title="Switch to English" aria-label="Switch to English">
+          <span lang="en">EN</span><span class="is-on" lang="ko">한국어</span>
+        </a>
+      {% else %}
+        <a id="_lang" class="lang-toggle no-hover no-push-state no-mark-external" href="{{ site.ko.home_url | default:'/' | relative_url }}" hreflang="ko" title="한국어로 보기" aria-label="한국어로 보기">
+          <span class="is-on" lang="en">EN</span><span lang="ko">한국어</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<hr class="sr-only" hidden />

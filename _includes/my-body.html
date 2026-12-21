@@ -105,3 +105,43 @@ Example code for using Matamo as alternative analytics solution.
 </script>
 {% endif %}
 {% endcomment %}
+
+<!-- Language switch: keeps the EN / 한국어 button pointing at the same page in the other language. -->
+<script>
+  (function () {
+    var i18n = window.__i18n || { ko: [], koHome: "/" };
+    function isKo(p) { return p === "/ko" || p.indexOf("/ko/") === 0; }
+    function twin(p) {
+      if (isKo(p)) return i18n.ko.indexOf(p) > -1 ? (p.replace(/^\/ko/, "") || "/") : "/";
+      return i18n.ko.indexOf("/ko" + p) > -1 ? "/ko" + p : i18n.koHome;
+    }
+    var loadedKo = isKo(location.pathname);
+    var toggle = document.getElementById("_lang");
+    function refresh() { if (toggle) toggle.setAttribute("href", twin(location.pathname)); }
+    refresh();
+    var ps = document.getElementById("_pushState");
+    if (ps) ps.addEventListener("hy-push-state-after", refresh);
+
+    /* The sidebar and the button are not redrawn by in-page navigation, so a link that
+       crosses languages is loaded as a full page. */
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.origin !== location.origin) return;
+      if (a.pathname.indexOf("/assets/") === 0) return;
+      if (a.pathname === location.pathname && a.hash) return;
+      if (a.id === "_lang") {
+        /* Remember the language the visitor picked (read in my-head.html). */
+        try { localStorage.setItem("lang", loadedKo ? "en" : "ko"); } catch (err) {}
+      }
+      if (isKo(a.pathname) !== loadedKo) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        location.assign(a.href);
+      }
+    }, true);
+    window.addEventListener("popstate", function () {
+      if (isKo(location.pathname) !== loadedKo) location.reload();
+    });
+  })();
+</script>

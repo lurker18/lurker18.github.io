@@ -28,6 +28,19 @@ short_title:           Dr. Gun Il Kim
 # Where the name in the sidebar links to (default: the home page)
 sidebar_title_url:     /about/
 
+# Korean version of the site: pages under /ko/ with `lang: ko` (see _includes/body/sidebar-sticky.html)
+ko:
+  short_title:         김건일 박사
+  home_url:            /ko/example/
+  sidebar_title_url:   /ko/about/
+  menu:
+    - title:           블로그
+      url:             /ko/example/
+    - title:           아카이브
+      url:             /docs/
+    - title:           소개
+      url:             /ko/about/
+
 # A short description (~150 chars) of the page used for the meta description tag.
 # Can use markdown, but no more than one paragraph (enforced by `>`)
 description:           >
@@ -117,6 +130,19 @@ font_heading:          Nanum Myeongjo, Roboto Slab, Helvetica, Arial, sans-serif
 font_code:             Fira Code, Menlo, Monaco, Consolas, monospace;
 
 defaults:
+  - scope:
+      path:            ""
+      type:            posts_ko
+    values:
+      layout:          post
+      lang:            ko
+      author:          gunil_ko
+      addons:          [about]
+  - scope:
+      path:            ko
+    values:
+      lang:            ko
+      author:          gunil_ko
   # You can use this to provide a default accent color and background for
   # all pages under a given path:
   - scope:
@@ -305,6 +331,11 @@ collections:
 
   projects:
     permalink:         /projects/:path/
+    output:            true
+
+  # Korean versions of the posts in example/_posts (same file names)
+  posts_ko:
+    permalink:         /ko/example/:name/
     output:            true
 
 

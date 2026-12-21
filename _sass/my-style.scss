@@ -522,3 +522,48 @@ article.page:has(.am) > header {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 8.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM7.2 13.6h9.6a4.9 4.9 0 0 1-9.6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 8.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM7.2 13.6h9.6a4.9 4.9 0 0 1-9.6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+// ---------------------------------------------------------------------------
+// Language switch in the top bar, and Korean typography.
+// ---------------------------------------------------------------------------
+.lang-toggle, .lang-toggle:hover, .lang-toggle:focus {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 1rem 0 .5rem;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--gray-bg);
+  text-decoration: none;
+  background-image: none;
+  font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lang-toggle span {
+  padding: .4rem .7rem;
+  border-radius: 999px;
+  color: var(--gray-text);
+  transition: color .2s ease, background-color .2s ease;
+}
+.lang-toggle span.is-on { color: #fff; background: var(--accent-color); }
+.lang-toggle:hover span:not(.is-on), .lang-toggle:focus span:not(.is-on) { color: var(--accent-color); }
+.lang-toggle:hover { border-color: var(--accent-color); }
+
+.pb .pb-pill--stub { color: var(--gray-text); background: var(--gray-bg); border: 1px solid var(--border-color); }
+
+// Korean pages: break lines between words, not inside them, and drop the path breadcrumbs
+// (they would read "home / ko / ...").
+html[lang="ko"] #_main, html[lang="ko"] .sidebar { word-break: keep-all; overflow-wrap: break-word; }
+html[lang="ko"] #breadcrumbs { display: none; }
+html[lang="ko"] .am .am-eyebrow, html[lang="ko"] .pb .pb-eyebrow, html[lang="ko"] .pb .pb-stat span,
+html[lang="ko"] .am .am-stack__title, html[lang="ko"] .am .am-live, html[lang="ko"] .pb .pb-year__h small { letter-spacing: .06em; }
+// "Table of Contents" in Korean, written as escapes because the Sass compiler on GitHub Pages only accepts ASCII here.
+html[lang="ko"] #markdown-toc::before { content: "\BAA9\CC28"; }
+html[lang="ko"] .am .am-eyebrow, html[lang="ko"] .pb .pb-eyebrow, html[lang="ko"] .am .am-live,
+html[lang="ko"] .am .am-thesis__label, html[lang="ko"] .am .am-stack__title, html[lang="ko"] .pb .pb-year__h small { font-size: .82rem; }
+html[lang="ko"] .pb .pb-stat span, html[lang="ko"] .pb .pb-venue { font-size: .76rem; }
+// "Description" label above a page's description, in Korean (escaped, see above).
+html[lang="ko"] .page > header > .note-sm::before, html[lang="ko"] .page > header > .note::before { content: "\C124\BA85"; }

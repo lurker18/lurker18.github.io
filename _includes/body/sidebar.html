@@ -1,0 +1,18 @@
+{% comment %}
+  Local copy of Hydejack v9.2.1 `_includes/body/sidebar.html`.
+  Only change: passes the page language on to `sidebar-sticky.html`.
+{% endcomment %}
+<hy-drawer
+  id="_drawer"
+  class="{% if include.cover %}cover{% endif %}"
+  side="left"
+  threshold="10"
+  noscroll
+  {% if include.cover %}opened{% endif %}
+>
+  <header id="_sidebar" class="sidebar{% if include.invert %} invert{% endif %}" role="banner">
+    {% include_cached body/sidebar-bg.html image=include.image color=include.color theme_color=include.theme_color %}
+    {% include_cached body/sidebar-sticky.html lang=include.lang %}
+  </header>
+</hy-drawer>
+<hr class="sr-only" hidden />

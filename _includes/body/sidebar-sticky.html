@@ -1,17 +1,24 @@
 {% comment %}
-  Local copy of Hydejack v9.2.1 `_includes/body/sidebar-sticky.html`.
-  Only change: the name links to `site.sidebar_title_url` (set in _config.yml) instead of the home page.
-  The photo above it still links to the home page.
+  Local copy of Hydejack v9.2.1 `_includes/body/sidebar-sticky.html`, with two changes:
+  - the name links to `site.sidebar_title_url` instead of the home page;
+  - on Korean pages (`lang: ko`) the name, links and menu come from `site.ko` in _config.yml.
 {% endcomment %}
+{% assign home_url  = '/' %}
+{% assign title_url = site.sidebar_title_url | default:'/' %}
+{% assign name      = site.short_title | default:site.title %}
+{% if include.lang == 'ko' %}
+  {% assign home_url  = site.ko.home_url | default:'/' %}
+  {% assign title_url = site.ko.sidebar_title_url | default:home_url %}
+  {% assign name      = site.ko.short_title | default:name %}
+{% endif %}
 <div class="sidebar-sticky">
   <div class="sidebar-about">
     {% if site.logo %}
-      <a class="no-hover" href="{{ '/' | relative_url }}" tabindex="-1">
-        <img src="{% include_cached smart-url url=site.logo %}" class="avatar" alt="{{ site.short_title | default:site.title }}" width="120" height="120" loading="lazy" />
+      <a class="no-hover" href="{{ home_url | relative_url }}" tabindex="-1">
+        <img src="{% include_cached smart-url url=site.logo %}" class="avatar" alt="{{ name }}" width="120" height="120" loading="lazy" />
       </a>
     {% endif %}
-    {% assign title_url = site.sidebar_title_url | default:'/' %}
-    <a class="sidebar-title" href="{{ title_url | relative_url }}"><h2 class="h1">{{ site.short_title | default:site.title }}</h2></a>
+    <a class="sidebar-title" href="{{ title_url | relative_url }}"><h2 class="h1">{{ name }}</h2></a>
     {% assign text = site.tagline | default:site.description %}
     {% if text %}
       <p class="{% if text.size > 100 %}fine{% endif %}">
@@ -21,7 +28,18 @@
   </div>
 
   <nav class="sidebar-nav heading" role="navigation">
-    {% include body/nav.html %}
+    {% if include.lang == 'ko' and site.ko.menu %}
+      <span class="sr-only">메뉴:</span>
+      <ul>
+        {% for node in site.ko.menu %}
+          <li>
+            <a {% if forloop.first %}id="_drawer--opened"{% endif %} href="{{ node.url | relative_url }}" class="sidebar-nav-item">{{ node.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      {% include body/nav.html %}
+    {% endif %}
   </nav>
 
   {% assign author = site.data.authors.first[1] | default:site.author %}
